@@ -1,0 +1,13 @@
+# CocoMorghen Studio Suite: configurazione Netlify
+# Sito statico: nessun comando di build, si pubblica la cartella così com'è.
+[build]
+  publish = "."
+
+# Finché il sito non è lanciato su cocomorghen.it, i motori di ricerca non lo indicizzano.
+# AL LANCIO: togliere questo blocco e aggiornare robots.txt.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

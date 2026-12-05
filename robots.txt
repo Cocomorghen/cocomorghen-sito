@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# AL LANCIO: sostituire con "Allow: /" e aggiungere la riga Sitemap
