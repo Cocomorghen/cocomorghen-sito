@@ -1,0 +1,136 @@
+{
+  "lang": "it",
+  "meta": {
+    "title": "CocoMorghen Studio Suite · Suite al Vomero, Napoli",
+    "description": "Suite moderna e confortevole in un palazzo d'epoca al Vomero, Napoli: 30 m² per due, letto king size, angolo cottura, doccia walk-in. A 4 minuti dalla metro Vanvitelli. Prenota sul sito ufficiale."
+  },
+  "ui": {
+    "nav_label": "Navigazione principale",
+    "brand_label": "CocoMorghen, torna all'inizio",
+    "lang_label": "Lingua",
+    "menu_open": "Apri il menu",
+    "book": "Prenota",
+    "slider_label": "Galleria fotografica",
+    "lightbox_label": "Galleria foto",
+    "close": "Chiudi",
+    "prev": "Foto precedente",
+    "next": "Foto successiva",
+    "bbar_label": "Prenota il tuo soggiorno",
+    "mbar_label": "Prenotazione rapida",
+    "mbar_line1": "Sul nostro sito",
+    "mbar_line2": "costa meno",
+    "wa_label": "Scrivici su WhatsApp"
+  },
+  "nav": {"suite": "Studio Suite", "location": "Dove siamo", "gallery": "Gallery", "events": "Eventi"},
+  "hero": {
+    "eyebrow": "Certosa di San Martino · Vomero, Napoli",
+    "title": "Una Suite moderna e confortevole in un palazzo d'epoca, nel cuore del Vomero"
+  },
+  "suite": {
+    "eyebrow": "La suite",
+    "title": "Trenta metri quadrati pensati per due",
+    "answer": "Camera con letto king size, salotto, angolo cottura accessoriato e bagno con doccia walk-in.",
+    "specs": [
+      {"value": "30 m²", "label": "Superficie"},
+      {"value": "2", "label": "Ospiti Max"},
+      {"value": "Flag King Bolzan", "label": "Letto"},
+      {"value": "Piano terra", "label": "In palazzo d'epoca"}
+    ],
+    "amen_title": "Servizi e dotazioni",
+    "amen_text": "Niente è lasciato al caso: l'angolo cottura, compatto e moderno, include utensili, frigo, forno a microonde e lavastoviglie. Corredo da letto e da bagno, in una cornice di opere d'arte contemporanee. Tutto è stato studiato nel minimo dettaglio grazie al prezioso intervento dell'**interior designer Sonia Cocozza**.",
+    "amenities": [
+      {"icon": "wifi", "text": "Wi-Fi in fibra ottica"},
+      {"icon": "aria-condizionata", "text": "Climatizzatore con aria calda e fredda"},
+      {"icon": "smart-tv", "text": "Smart TV"},
+      {"icon": "macchina-caffe", "text": "Macchina caffè"},
+      {"icon": "angolo-cottura", "text": "Piano a induzione"},
+      {"icon": "frigorifero", "text": "Frigorifero"},
+      {"icon": "microonde", "text": "Forno a microonde"},
+      {"icon": "lavastoviglie", "text": "Lavastoviglie"},
+      {"icon": "te", "text": "Macchina per il tè"},
+      {"icon": "snack", "text": "Snack"},
+      {"icon": "steamer", "text": "Steamer per abiti"},
+      {"icon": "doccia", "text": "Doccia walk-in"},
+      {"icon": "piano-terra", "text": "Piano terra"},
+      {"icon": "parcheggio", "text": "Parcheggio a pagamento nei dintorni"},
+      {"icon": "no-animali", "text": "Animali non ammessi", "no": true},
+      {"icon": "chiudi", "text": "Lavatrice non presente", "no": true},
+      {"icon": "chiudi", "text": "Culla non disponibile", "no": true}
+    ]
+  },
+  "location": {
+    "eyebrow": "Dove siamo",
+    "title": "Nel cuore del Vomero",
+    "answer": "Via Raffaele Morghen 67/A, 80129 Napoli. Ingresso dall'androne del palazzo, al piano terra.",
+    "maps_button": "Apri in Google Maps",
+    "maps_note": "Tempi a piedi e con i mezzi misurati con Google Maps.",
+    "cards": [
+      {"icon": "metro", "minutes": "4", "text": "Metro Linea 1, fermata Vanvitelli · 350 m a piedi"},
+      {"icon": "piano-terra", "minutes": "4", "text": "Funicolare di Montesanto, stazione Morghen · 220 m a piedi. Centrale e Chiaia a 5 min"},
+      {"icon": "bus", "minutes": "24", "text": "Stazione Napoli Centrale, con la Metro Linea 1"},
+      {"icon": "posizione", "minutes": "25", "text": "Aeroporto di Capodichino, in taxi · 8,3 km"}
+    ],
+    "howto_title": "Come arrivare",
+    "howto": [
+      {"title": "Dall'aeroporto", "body": "**In taxi (consigliato)** · circa 25 minuti, 8,3 km. Prendi il taxi bianco ufficiale all'uscita degli Arrivi e chiedi **prima di partire** la tariffa predeterminata per il Vomero: è un prezzo fisso a vettura, già comprensivo di bagagli e supplementi.\n\n**Con i mezzi pubblici** · circa 50 minuti. Prendi l'**Alibus** agli Arrivi fino a Piazza Garibaldi (Stazione Centrale), biglietto 5 €. Da lì scendi alla **Metro Linea 1**, direzione Piscinola, e scendi a **Vanvitelli**. Esci su Piazza Vanvitelli, percorri via Scarlatti e gira a destra in via Morghen: sono 4 minuti a piedi.\n\n> Il prolungamento della Linea 1 fino all'aeroporto è previsto nel 2027: da allora basterà un solo treno."},
+      {"title": "Dalla stazione Napoli Centrale", "body": "**In metro (consigliato)** · circa 25 minuti in tutto. Davanti alla stazione, in Piazza Garibaldi, scendi alla **Metro Linea 1** (fermata Garibaldi), direzione Piscinola. Scendi a **Vanvitelli** (passa un treno ogni 9 minuti circa), esci su Piazza Vanvitelli, percorri via Scarlatti e gira a destra in via Morghen: 4 minuti a piedi.\n\n**In alternativa** · circa 40 minuti. Linea 2 fino a Montesanto, poi la **Funicolare di Montesanto** fino al capolinea Morghen, a 220 metri dall'appartamento.\n\n**In taxi** · circa 30 minuti, a seconda del traffico."},
+      {"title": "In auto e parcheggio", "body": "In auto dall'aeroporto o dall'autostrada si arriva al Vomero in circa 25 minuti con la Tangenziale (a pagamento). In strada i posti sono pochi: ti consigliamo un garage. Questi sono i più vicini:\n\n- **Garage in via Raffaele Morghen 61** | A pochi passi, sulla stessa strada\n- **Garage Gepark** · Vico Cacciottoli 58 | 5 min a piedi (350 m) · aperto 24 ore · prenotabile online · 081 578 0386\n- **Parcheggio Merliani** · Via Giovanni Merliani 87 | 7 min a piedi (550 m) · aperto 24 ore · prenotabile online · 081 1900 6887\n- **Gran Garage Antignano** · Via San Gennaro ad Antignano 102 | 8 min a piedi (600 m) · aperto 24 ore · 081 556 9866\n\n> Tariffe e disponibilità variano: conviene chiamare o prenotare prima di arrivare."},
+      {"title": "Check-in e arrivo", "body": "Check-in dalle 16:00, check-out entro le 11:00. Le istruzioni d'ingresso dettagliate sono nella guida ospite, che ricevi dopo la prenotazione."}
+    ],
+    "area_eyebrow": "Il quartiere",
+    "area_title": "Vomero, la Napoli sulla collina",
+    "area_text": "Un quartiere residenziale e vivace, con negozi, caffè e alcuni dei panorami più belli della città.",
+    "places": [
+      {"name": "Castel Sant'Elmo", "distance": "9 min a piedi"},
+      {"name": "Certosa e Museo di San Martino", "distance": "12 min a piedi"},
+      {"name": "Villa Floridiana e il suo parco", "distance": "13 min a piedi"},
+      {"name": "Via Scarlatti, la via dello shopping", "distance": "1 min a piedi"},
+      {"name": "Via Luca Giordano", "distance": "9 min a piedi"},
+      {"name": "Funicolari di Montesanto, Centrale e Chiaia, per scendere verso il centro storico e Chiaia", "distance": "4–5 min a piedi"}
+    ]
+  },
+  "reviews": {
+    "eyebrow": "Recensioni",
+    "title": "Cosa dicono gli ospiti",
+    "answer": "Valutazioni reali dalle piattaforme dove CocoMorghen è presente.",
+    "scores": [
+      {"value": "4,9", "scale": "/ 5", "label": "Airbnb · 80 recensioni", "note": "Superhost"},
+      {"value": "9,2", "scale": "/ 10", "label": "Booking.com · 35 recensioni", "note": "Posizione 9,5"},
+      {"value": "115", "scale": "", "label": "recensioni verificate", "note": "aggiornato a novembre 2026"}
+    ],
+    "items": [
+      {"text": "Appartamento molto elegante in una zona fantastica. Interni molto silenziosi con decorazioni immacolate. Ho soggiornato per due settimane e lo consiglio vivamente.", "meta": "James · agosto 2025 · Airbnb · ★★★★★ · tradotta da Airbnb"},
+      {"text": "Ottimo posto! L'ho adorato! Ci tornerò sicuramente.", "meta": "Ryan · Los Angeles, California · dicembre 2025 · Airbnb · ★★★★★"},
+      {"text": "L'appartamento si trova in una posizione strategica per visitare Napoli. Al Vomero infatti sono presenti 3 funicolari e la metropolitana che permettono di raggiungere qualunque parte della città. […] E' pulito, gli arredi sono di design, è tutto nuovo. Umberto è un ospite molto accogliente e la comunicazione con lui è stata perfetta.", "meta": "Matteo · Italia · dicembre 2023 · Booking.com · 10/10"}
+    ],
+    "links": [
+      {"text": "Tutte le 80 recensioni su Airbnb", "url": "https://www.airbnb.it/rooms/53751766"},
+      {"text": "Tutte le 35 recensioni su Booking.com", "url": "https://www.booking.com/hotel/it/cocomorghen-apartment.it.html"}
+    ]
+  },
+  "gallery": {"eyebrow": "Galleria", "title": "Ogni angolo, com'è davvero"},
+  "events": {
+    "eyebrow": "Eventi a Napoli",
+    "title": "Cosa succede in città",
+    "guide_text": "Guida per chi ha già prenotato",
+    "guide_url": "https://drive.google.com/file/d/1yATOlWLdIo2gHaBkHc7YZuqppou-7OZT/view?usp=sharing",
+    "more": "Info e prenotazioni"
+  },
+  "book": {
+    "eyebrow": "Sul nostro sito costa meno",
+    "title": "Scegli le date, al resto pensiamo noi",
+    "text": "Prenoti direttamente con noi, senza commissioni dei portali. Inserisci le date nella barra di prenotazione in basso.",
+    "button": "Verifica disponibilità"
+  },
+  "footer": {
+    "city_line": "80129-Napoli (IT)",
+    "quick_title": "Menù rapido",
+    "quick": {"suite": "Studio Suite", "gallery": "Galleria", "location": "Dove siamo", "area": "Quartiere", "events": "Eventi a Napoli"},
+    "guests_title": "Ospiti",
+    "guests": {"book": "Prenota", "assistant": "Coco Assistant", "guide": "Guida ospite", "contacts": "Contatti"},
+    "follow_title": "Seguici",
+    "group_title": "Coco Group",
+    "soon": "presto online",
+    "legal": {"privacy": "Privacy policy", "cookie": "Cookie policy", "terms": "Termini e condizioni", "prefs": "Preferenze cookie"}
+  }
+}

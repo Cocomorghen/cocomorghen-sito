@@ -1,0 +1,386 @@
+# CocoMorghen Studio Suite: configurazione del pannello admin (Decap CMS)
+# Ogni modifica salvata dal pannello diventa un salvataggio (commit) su GitHub;
+# Netlify se ne accorge e ripubblica il sito da solo in circa un minuto.
+# Il login avviene con l'account GitHub "Cocomorghen" tramite il provider OAuth di Netlify:
+# nessuna password o chiave è scritta in questo file.
+
+backend:
+  name: github
+  repo: Cocomorghen/cocomorghen-sito
+  branch: main
+  base_url: https://api.netlify.com
+  site_domain: cocomorghen-sito.netlify.app
+  commit_messages:
+    update: "Pannello admin: aggiornato {{collection}} «{{slug}}»"
+    uploadMedia: "Pannello admin: caricata foto {{path}}"
+    deleteMedia: "Pannello admin: eliminata foto {{path}}"
+
+locale: it
+site_url: https://cocomorghen-sito.netlify.app
+display_url: https://cocomorghen-sito.netlify.app
+logo_url: /logo/cocomorghen-orizzontale-positivo.svg
+
+# Le foto caricate finiscono nella cartella img/ del sito
+media_folder: img
+public_folder: /img
+
+collections:
+  # ------------------------------------------------------------------ EVENTI
+  - name: eventi
+    label: Eventi a Napoli
+    description: "Gli eventi compaiono sul sito solo se «Approvato» è attivo, e spariscono da soli dopo la data di fine. Se non ce n'è nessuno, la sezione Eventi si nasconde."
+    editor: {preview: false}
+    files:
+      - name: events
+        label: Elenco eventi
+        file: content/events.json
+        fields:
+          - {name: updated, label: "Ultimo aggiornamento", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false}
+          - {name: note, label: "Note interne (non visibili sul sito)", widget: text, required: false}
+          - name: events
+            label: Eventi
+            label_singular: Evento
+            widget: list
+            summary: "{{fields.start}} · {{fields.title.it}}"
+            fields:
+              - {name: approved, label: "Approvato (visibile sul sito)", widget: boolean, default: false}
+              - {name: start, label: "Data di inizio", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false}
+              - {name: end, label: "Data di fine (solo se dura più giorni)", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, required: false}
+              - {name: time, label: "Orario (es. 20:00)", widget: string, required: false, pattern: ['^$|^[0-2][0-9]:[0-5][0-9]$', "Scrivi l'orario come 20:00"]}
+              - name: title
+                label: Titolo
+                widget: object
+                fields:
+                  - {name: it, label: Italiano, widget: string}
+                  - {name: en, label: Inglese, widget: string}
+                  - {name: es, label: Spagnolo, widget: string}
+              - {name: place, label: "Luogo", widget: string}
+              - name: walk
+                label: "Come arrivarci da CocoMorghen"
+                widget: object
+                required: false
+                fields:
+                  - {name: it, label: Italiano, widget: string, required: false}
+                  - {name: en, label: Inglese, widget: string, required: false}
+                  - {name: es, label: Spagnolo, widget: string, required: false}
+              - name: text
+                label: Descrizione breve
+                widget: object
+                fields:
+                  - {name: it, label: Italiano, widget: text}
+                  - {name: en, label: Inglese, widget: text}
+                  - {name: es, label: Spagnolo, widget: text}
+              - name: tag
+                label: "Etichetta (es. Opera, Concerto)"
+                widget: object
+                required: false
+                fields:
+                  - {name: it, label: Italiano, widget: string, required: false}
+                  - {name: en, label: Inglese, widget: string, required: false}
+                  - {name: es, label: Spagnolo, widget: string, required: false}
+              - {name: url, label: "Link ufficiale (info e biglietti)", widget: string, required: false, pattern: ['^$|^https?://', "Il link deve iniziare con https://"]}
+
+  # ------------------------------------------------------------------ FOTO
+  - name: foto
+    label: Foto
+    description: "Carica foto orizzontali in formato 3:2 (come quelle attuali, ad esempio 1500×1000 pixel) così si vedono intere, senza tagli. Peso consigliato: sotto i 400 KB."
+    editor: {preview: false}
+    files:
+      - name: photos
+        label: Foto del sito
+        file: content/photos.json
+        fields:
+          - name: hero
+            label: "Foto principale (in alto)"
+            widget: object
+            fields: &foto_base
+              - {name: src, label: Foto, widget: image, choose_url: false}
+              - {name: alt_it, label: "Descrizione della foto (italiano)", widget: string, hint: "Cosa si vede: serve a Google e a chi non vede le immagini"}
+              - {name: alt_en, label: "Descrizione della foto (inglese)", widget: string}
+              - {name: alt_es, label: "Descrizione della foto (spagnolo)", widget: string}
+          - name: slider
+            label: "Striscia di foto che scorre in alto (la prima metà va a destra, la seconda a sinistra)"
+            label_singular: Foto
+            widget: list
+            summary: "{{fields.alt_it}}"
+            fields: *foto_base
+          - name: rooms
+            label: "Gli ambienti (sezione La suite)"
+            label_singular: Ambiente
+            widget: list
+            summary: "{{fields.title_it}}"
+            fields:
+              - {name: src, label: Foto, widget: image, choose_url: false}
+              - {name: alt_it, label: "Descrizione della foto (italiano)", widget: string}
+              - {name: alt_en, label: "Descrizione della foto (inglese)", widget: string}
+              - {name: alt_es, label: "Descrizione della foto (spagnolo)", widget: string}
+              - {name: title_it, label: "Nome ambiente (italiano)", widget: string}
+              - {name: title_en, label: "Nome ambiente (inglese)", widget: string}
+              - {name: title_es, label: "Nome ambiente (spagnolo)", widget: string}
+              - {name: text_it, label: "Didascalia (italiano)", widget: string}
+              - {name: text_en, label: "Didascalia (inglese)", widget: string}
+              - {name: text_es, label: "Didascalia (spagnolo)", widget: string}
+          - name: location
+            label: "Foto della sezione Dove siamo"
+            widget: object
+            fields: *foto_base
+          - name: gallery
+            label: "Galleria (la prima foto è quella grande)"
+            label_singular: Foto
+            widget: list
+            summary: "{{fields.alt_it}}"
+            fields: *foto_base
+
+  # ------------------------------------------------------------------ TESTI
+  - name: testi
+    label: Testi delle pagine
+    description: "Ogni lingua ha il suo file. Nei testi lunghi: **parola** = grassetto, *parola* = corsivo, riga vuota = nuovo paragrafo, «- voce | dettaglio» = elenco, «> testo» = nota piccola."
+    editor: {preview: false}
+    files:
+      - name: it
+        label: Italiano (pagina principale)
+        file: content/it.json
+        fields: &testi
+          - {name: lang, widget: hidden}
+          - name: meta
+            label: "Google: titolo e descrizione della pagina"
+            widget: object
+            collapsed: true
+            fields:
+              - {name: title, label: "Titolo (circa 60 caratteri)", widget: string}
+              - {name: description, label: "Descrizione (circa 155 caratteri)", widget: text}
+          - name: hero
+            label: "Apertura (in alto)"
+            widget: object
+            fields:
+              - {name: eyebrow, label: "Riga piccola sopra il titolo", widget: string}
+              - {name: title, label: Titolo, widget: string}
+          - name: nav
+            label: "Voci del menu"
+            widget: object
+            collapsed: true
+            fields:
+              - {name: suite, label: Suite, widget: string}
+              - {name: location, label: "Dove siamo", widget: string}
+              - {name: gallery, label: Galleria, widget: string}
+              - {name: events, label: Eventi, widget: string}
+          - name: suite
+            label: "Sezione La suite"
+            widget: object
+            collapsed: true
+            fields:
+              - {name: eyebrow, label: "Riga piccola", widget: string}
+              - {name: title, label: Titolo, widget: string}
+              - {name: answer, label: "Testo accanto al titolo", widget: text}
+              - name: specs
+                label: "Riquadri con i numeri"
+                widget: list
+                summary: "{{fields.value}} · {{fields.label}}"
+                fields:
+                  - {name: value, label: Valore, widget: string}
+                  - {name: label, label: Etichetta, widget: string}
+              - {name: amen_title, label: "Titolo servizi", widget: string}
+              - {name: amen_text, label: "Testo servizi", widget: text}
+              - name: amenities
+                label: "Servizi e dotazioni"
+                label_singular: Servizio
+                widget: list
+                summary: "{{fields.text}}"
+                fields:
+                  - {name: icon, label: Icona, widget: select, options: [wifi, aria-condizionata, smart-tv, macchina-caffe, angolo-cottura, frigorifero, microonde, lavastoviglie, te, snack, steamer, doccia, piano-terra, parcheggio, no-animali, chiudi, posizione, metro, bus, telefono, email, messaggio]}
+                  - {name: text, label: Testo, widget: string}
+                  - {name: "no", label: "Servizio NON disponibile (grigio)", widget: boolean, required: false, default: false}
+          - name: location
+            label: "Sezione Dove siamo"
+            widget: object
+            collapsed: true
+            fields:
+              - {name: eyebrow, label: "Riga piccola", widget: string}
+              - {name: title, label: Titolo, widget: string}
+              - {name: answer, label: "Testo accanto al titolo", widget: text}
+              - {name: maps_button, label: "Pulsante Google Maps", widget: string}
+              - {name: maps_note, label: "Nota accanto al pulsante", widget: string}
+              - name: cards
+                label: "Riquadri con i minuti"
+                widget: list
+                summary: "{{fields.minutes}} min · {{fields.text}}"
+                fields:
+                  - {name: icon, label: Icona, widget: select, options: [metro, piano-terra, bus, posizione, parcheggio]}
+                  - {name: minutes, label: Minuti, widget: string}
+                  - {name: text, label: Testo, widget: string}
+              - {name: howto_title, label: "Titolo Come arrivare", widget: string}
+              - name: howto
+                label: "Come arrivare (voci apribili)"
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - {name: title, label: Titolo, widget: string}
+                  - {name: body, label: Testo, widget: text}
+              - {name: area_eyebrow, label: "Quartiere: riga piccola", widget: string}
+              - {name: area_title, label: "Quartiere: titolo", widget: string}
+              - {name: area_text, label: "Quartiere: testo", widget: text}
+              - name: places
+                label: "Quartiere: luoghi vicini"
+                widget: list
+                summary: "{{fields.name}} · {{fields.distance}}"
+                fields:
+                  - {name: name, label: Luogo, widget: string}
+                  - {name: distance, label: Distanza, widget: string}
+          - name: reviews
+            label: "Sezione Recensioni"
+            widget: object
+            collapsed: true
+            fields:
+              - {name: eyebrow, label: "Riga piccola", widget: string}
+              - {name: title, label: Titolo, widget: string}
+              - {name: answer, label: "Testo accanto al titolo", widget: text}
+              - name: scores
+                label: Punteggi
+                widget: list
+                summary: "{{fields.value}} {{fields.scale}} · {{fields.label}}"
+                fields:
+                  - {name: value, label: "Voto (es. 4,9)", widget: string}
+                  - {name: scale, label: "Scala (es. / 5)", widget: string, required: false}
+                  - {name: label, label: "Piattaforma e numero recensioni", widget: string}
+                  - {name: note, label: Nota, widget: string, required: false}
+              - name: items
+                label: "Recensioni in evidenza (copiate fedelmente dalle piattaforme)"
+                label_singular: Recensione
+                widget: list
+                summary: "{{fields.meta}}"
+                fields:
+                  - {name: text, label: Testo, widget: text}
+                  - {name: meta, label: "Autore · data · piattaforma", widget: string}
+              - name: links
+                label: "Link alle piattaforme"
+                widget: list
+                summary: "{{fields.text}}"
+                fields:
+                  - {name: text, label: Testo, widget: string}
+                  - {name: url, label: Link, widget: string}
+          - name: gallery
+            label: "Sezione Galleria"
+            widget: object
+            collapsed: true
+            fields:
+              - {name: eyebrow, label: "Riga piccola", widget: string}
+              - {name: title, label: Titolo, widget: string}
+          - name: events
+            label: "Sezione Eventi"
+            widget: object
+            collapsed: true
+            fields:
+              - {name: eyebrow, label: "Riga piccola", widget: string}
+              - {name: title, label: Titolo, widget: string}
+              - {name: guide_text, label: "Testo link guida ospite", widget: string}
+              - {name: guide_url, label: "Link guida ospite", widget: string}
+              - {name: more, label: "Testo del link di ogni evento", widget: string}
+          - name: book
+            label: "Sezione Prenota (in fondo)"
+            widget: object
+            collapsed: true
+            fields:
+              - {name: eyebrow, label: "Riga piccola", widget: string}
+              - {name: title, label: Titolo, widget: string}
+              - {name: text, label: Testo, widget: text}
+              - {name: button, label: Pulsante, widget: string}
+          - name: ui
+            label: "Piccoli testi dell'interfaccia (pulsanti, barra mobile, accessibilità)"
+            widget: object
+            collapsed: true
+            fields:
+              - {name: book, label: "Pulsante Prenota", widget: string}
+              - {name: mbar_line1, label: "Barra mobile: prima riga", widget: string}
+              - {name: mbar_line2, label: "Barra mobile: seconda riga (in grassetto)", widget: string}
+              - {name: wa_label, label: "Pulsante WhatsApp (per lettori di schermo)", widget: string}
+              - {name: nav_label, label: "Menu (per lettori di schermo)", widget: string}
+              - {name: brand_label, label: "Logo (per lettori di schermo)", widget: string}
+              - {name: lang_label, label: "Lingue (per lettori di schermo)", widget: string}
+              - {name: menu_open, label: "Apri menu (per lettori di schermo)", widget: string}
+              - {name: slider_label, label: "Striscia foto (per lettori di schermo)", widget: string}
+              - {name: lightbox_label, label: "Galleria ingrandita (per lettori di schermo)", widget: string}
+              - {name: close, label: Chiudi, widget: string}
+              - {name: prev, label: "Foto precedente", widget: string}
+              - {name: next, label: "Foto successiva", widget: string}
+              - {name: bbar_label, label: "Barra di prenotazione (per lettori di schermo)", widget: string}
+              - {name: mbar_label, label: "Barra mobile (per lettori di schermo)", widget: string}
+          - name: footer
+            label: "Piè di pagina"
+            widget: object
+            collapsed: true
+            fields:
+              - {name: city_line, label: "Riga città sotto l'indirizzo", widget: string}
+              - {name: quick_title, label: "Titolo Menù rapido", widget: string}
+              - name: quick
+                label: "Voci Menù rapido"
+                widget: object
+                fields:
+                  - {name: suite, label: Suite, widget: string}
+                  - {name: gallery, label: Galleria, widget: string}
+                  - {name: location, label: "Dove siamo", widget: string}
+                  - {name: area, label: Quartiere, widget: string}
+                  - {name: events, label: Eventi, widget: string}
+              - {name: guests_title, label: "Titolo Ospiti", widget: string}
+              - name: guests
+                label: "Voci Ospiti"
+                widget: object
+                fields:
+                  - {name: book, label: Prenota, widget: string}
+                  - {name: assistant, label: "Coco Assistant", widget: string}
+                  - {name: guide, label: "Guida ospite", widget: string}
+                  - {name: contacts, label: Contatti, widget: string}
+              - {name: follow_title, label: "Titolo Seguici", widget: string}
+              - {name: group_title, label: "Titolo Coco Group", widget: string}
+              - {name: soon, label: "Testo «presto online»", widget: string}
+              - name: legal
+                label: "Nomi delle pagine legali"
+                widget: object
+                fields:
+                  - {name: privacy, label: Privacy, widget: string}
+                  - {name: cookie, label: Cookie, widget: string}
+                  - {name: terms, label: Termini, widget: string}
+                  - {name: prefs, label: "Preferenze cookie", widget: string}
+      - name: en
+        label: Inglese (/en/)
+        file: content/en.json
+        fields: *testi
+      - name: es
+        label: Spagnolo (/es/)
+        file: content/es.json
+        fields: *testi
+
+  # ------------------------------------------------------------------ DATI STRUTTURA
+  - name: dati
+    label: Dati della struttura
+    description: "Contatti e dati legali usati in tutte le lingue (piè di pagina, dati per Google). Modificare con attenzione."
+    editor: {preview: false}
+    files:
+      - name: site
+        label: Contatti e dati legali
+        file: content/site.json
+        fields:
+          - {name: name, label: "Nome della struttura", widget: string}
+          - {name: street, label: Indirizzo, widget: string}
+          - {name: postcode, label: CAP, widget: string}
+          - {name: city, label: Città, widget: string}
+          - {name: country, label: "Paese (codice)", widget: string}
+          - {name: email, label: Email, widget: string}
+          - {name: phone, label: "Telefono (come si legge)", widget: string}
+          - {name: phone_link, label: "Telefono (solo cifre con +39, per il link)", widget: string}
+          - {name: whatsapp_link, label: "Link WhatsApp", widget: string}
+          - {name: instagram, label: "Link Instagram", widget: string}
+          - {name: cocotrullo, label: "Link Cocotrullo", widget: string}
+          - {name: maps, label: "Link Google Maps", widget: string}
+          - {name: cin, label: CIN, widget: string}
+          - {name: company, label: Società, widget: string}
+          - {name: credits, label: Crediti, widget: string}
+          - {name: checkin, label: "Check-in dalle", widget: string}
+          - {name: checkout, label: "Check-out entro le", widget: string}
+          - {name: privacy_url, label: "Link pagina Privacy (lasciare vuoto finché non esiste)", widget: string, required: false}
+          - {name: cookie_url, label: "Link pagina Cookie (lasciare vuoto finché non esiste)", widget: string, required: false}
+          - {name: terms_url, label: "Link pagina Termini (lasciare vuoto finché non esiste)", widget: string, required: false}
+          - {name: base_url, label: "Indirizzo del sito (tecnico)", widget: string}
+          - {name: beddy_widget, label: "Codice mascherina Beddy (tecnico)", widget: string}
+          - {name: beddy_page, label: "Pagina di prenotazione Beddy (tecnico)", widget: string}
+          - {name: airbnb_room, label: "Numero annuncio Airbnb (tecnico)", widget: string}
+          - {name: booking_slug, label: "Nome pagina Booking.com (tecnico)", widget: string}

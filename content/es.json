@@ -1,0 +1,136 @@
+{
+  "lang": "es",
+  "meta": {
+    "title": "CocoMorghen Studio Suite · Suite en el Vomero, Nápoles",
+    "description": "Una suite moderna y confortable en un edificio de época en el Vomero, Nápoles: 30 m² para dos, cama king size, cocina americana, ducha walk-in. A 4 minutos del metro Vanvitelli. Reserva en la web oficial."
+  },
+  "ui": {
+    "nav_label": "Navegación principal",
+    "brand_label": "CocoMorghen, volver al inicio",
+    "lang_label": "Idioma",
+    "menu_open": "Abrir menú",
+    "book": "Reservar",
+    "slider_label": "Galería de fotos",
+    "lightbox_label": "Galería de fotos",
+    "close": "Cerrar",
+    "prev": "Foto anterior",
+    "next": "Foto siguiente",
+    "bbar_label": "Reserva tu estancia",
+    "mbar_label": "Reserva rápida",
+    "mbar_line1": "En nuestra web",
+    "mbar_line2": "cuesta menos",
+    "wa_label": "Escríbenos por WhatsApp"
+  },
+  "nav": {"suite": "Studio Suite", "location": "Ubicación", "gallery": "Galería", "events": "Eventos"},
+  "hero": {
+    "eyebrow": "Certosa di San Martino · Vomero, Nápoles",
+    "title": "Una Suite moderna y confortable en un edificio de época, en el corazón del Vomero"
+  },
+  "suite": {
+    "eyebrow": "La suite",
+    "title": "Treinta metros cuadrados pensados para dos",
+    "answer": "Dormitorio con cama king size, salón, cocina americana equipada y baño con ducha walk-in.",
+    "specs": [
+      {"value": "30 m²", "label": "Superficie"},
+      {"value": "2", "label": "Huéspedes máx."},
+      {"value": "Flag King Bolzan", "label": "Cama"},
+      {"value": "Planta baja", "label": "En edificio de época"}
+    ],
+    "amen_title": "Servicios y equipamiento",
+    "amen_text": "Nada se deja al azar: la cocina americana, compacta y moderna, incluye utensilios, nevera, microondas y lavavajillas. Ropa de cama y de baño, en un marco de obras de arte contemporáneo. Todo ha sido estudiado al mínimo detalle gracias a la valiosa intervención de la **interiorista Sonia Cocozza**.",
+    "amenities": [
+      {"icon": "wifi", "text": "Wi-Fi de fibra óptica"},
+      {"icon": "aria-condizionata", "text": "Climatizador de aire frío y caliente"},
+      {"icon": "smart-tv", "text": "Smart TV"},
+      {"icon": "macchina-caffe", "text": "Cafetera"},
+      {"icon": "angolo-cottura", "text": "Placa de inducción"},
+      {"icon": "frigorifero", "text": "Nevera"},
+      {"icon": "microonde", "text": "Microondas"},
+      {"icon": "lavastoviglie", "text": "Lavavajillas"},
+      {"icon": "te", "text": "Tetera eléctrica"},
+      {"icon": "snack", "text": "Snacks"},
+      {"icon": "steamer", "text": "Vaporizador de ropa"},
+      {"icon": "doccia", "text": "Ducha walk-in"},
+      {"icon": "piano-terra", "text": "Planta baja"},
+      {"icon": "parcheggio", "text": "Aparcamiento de pago cerca"},
+      {"icon": "no-animali", "text": "No se admiten mascotas", "no": true},
+      {"icon": "chiudi", "text": "Sin lavadora", "no": true},
+      {"icon": "chiudi", "text": "Cuna no disponible", "no": true}
+    ]
+  },
+  "location": {
+    "eyebrow": "Ubicación",
+    "title": "En el corazón del Vomero",
+    "answer": "Via Raffaele Morghen 67/A, 80129 Nápoles. Entrada por el zaguán del edificio, en la planta baja.",
+    "maps_button": "Abrir en Google Maps",
+    "maps_note": "Tiempos a pie y en transporte medidos con Google Maps.",
+    "cards": [
+      {"icon": "metro", "minutes": "4", "text": "Metro Línea 1, parada Vanvitelli · 350 m a pie"},
+      {"icon": "piano-terra", "minutes": "4", "text": "Funicular de Montesanto, estación Morghen · 220 m a pie. Centrale y Chiaia a 5 min"},
+      {"icon": "bus", "minutes": "24", "text": "Estación Napoli Centrale, con la Metro Línea 1"},
+      {"icon": "posizione", "minutes": "25", "text": "Aeropuerto de Capodichino, en taxi · 8,3 km"}
+    ],
+    "howto_title": "Cómo llegar",
+    "howto": [
+      {"title": "Desde el aeropuerto", "body": "**En taxi (recomendado)** · unos 25 minutos, 8,3 km. Toma el taxi blanco oficial a la salida de Llegadas y pide **antes de salir** la tarifa fija (*tariffa predeterminata*) al Vomero: es un precio fijo por vehículo, con equipaje y suplementos incluidos.\n\n**En transporte público** · unos 50 minutos. Toma el **Alibus** en Llegadas hasta Piazza Garibaldi (Estación Central), billete 5 €. Desde allí baja a la **Metro Línea 1**, dirección Piscinola, y bájate en **Vanvitelli**. Sal a Piazza Vanvitelli, recorre Via Scarlatti y gira a la derecha en Via Morghen: son 4 minutos a pie.\n\n> La prolongación de la Línea 1 hasta el aeropuerto está prevista para 2027: desde entonces bastará un solo tren."},
+      {"title": "Desde la estación Napoli Centrale", "body": "**En metro (recomendado)** · unos 25 minutos en total. Frente a la estación, en Piazza Garibaldi, baja a la **Metro Línea 1** (parada Garibaldi), dirección Piscinola. Bájate en **Vanvitelli** (pasa un tren cada 9 minutos aprox.), sal a Piazza Vanvitelli, recorre Via Scarlatti y gira a la derecha en Via Morghen: 4 minutos a pie.\n\n**Como alternativa** · unos 40 minutos. Línea 2 hasta Montesanto y luego el **Funicular de Montesanto** hasta la terminal Morghen, a 220 metros del apartamento.\n\n**En taxi** · unos 30 minutos, según el tráfico."},
+      {"title": "En coche y aparcamiento", "body": "En coche desde el aeropuerto o la autopista se llega al Vomero en unos 25 minutos por la Tangenziale (de peaje). En la calle hay pocas plazas: te recomendamos un garaje. Estos son los más cercanos:\n\n- **Garaje en Via Raffaele Morghen 61** | A pocos pasos, en la misma calle\n- **Garage Gepark** · Vico Cacciottoli 58 | 5 min a pie (350 m) · abierto 24 h · reservable online · +39 081 578 0386\n- **Parcheggio Merliani** · Via Giovanni Merliani 87 | 7 min a pie (550 m) · abierto 24 h · reservable online · +39 081 1900 6887\n- **Gran Garage Antignano** · Via San Gennaro ad Antignano 102 | 8 min a pie (600 m) · abierto 24 h · +39 081 556 9866\n\n> Tarifas y disponibilidad varían: conviene llamar o reservar antes de llegar."},
+      {"title": "Check-in y llegada", "body": "Check-in desde las 16:00, check-out hasta las 11:00. Las instrucciones de acceso detalladas están en la guía del huésped, que recibes tras reservar."}
+    ],
+    "area_eyebrow": "El barrio",
+    "area_title": "Vomero, la Nápoles de la colina",
+    "area_text": "Un barrio residencial y animado, con tiendas, cafés y algunas de las vistas más bonitas de la ciudad.",
+    "places": [
+      {"name": "Castel Sant'Elmo", "distance": "9 min a pie"},
+      {"name": "Cartuja y Museo de San Martino", "distance": "12 min a pie"},
+      {"name": "Villa Floridiana y su parque", "distance": "13 min a pie"},
+      {"name": "Via Scarlatti, la calle de las compras", "distance": "1 min a pie"},
+      {"name": "Via Luca Giordano", "distance": "9 min a pie"},
+      {"name": "Funiculares de Montesanto, Centrale y Chiaia, para bajar al centro histórico y a Chiaia", "distance": "4–5 min a pie"}
+    ]
+  },
+  "reviews": {
+    "eyebrow": "Opiniones",
+    "title": "Lo que dicen los huéspedes",
+    "answer": "Valoraciones reales de las plataformas donde está CocoMorghen.",
+    "scores": [
+      {"value": "4,9", "scale": "/ 5", "label": "Airbnb · 80 opiniones", "note": "Superhost"},
+      {"value": "9,2", "scale": "/ 10", "label": "Booking.com · 35 opiniones", "note": "Ubicación 9,5"},
+      {"value": "115", "scale": "", "label": "opiniones verificadas", "note": "actualizado a noviembre de 2026"}
+    ],
+    "items": [
+      {"text": "Apartamento muy elegante en una zona fantástica. Interiores muy silenciosos y decoración impecable. Me alojé dos semanas y lo recomiendo mucho.", "meta": "James · agosto 2025 · Airbnb · ★★★★★ · traducida"},
+      {"text": "¡Un sitio estupendo! ¡Me encantó! Volveré seguro.", "meta": "Ryan · Los Ángeles, California · diciembre 2025 · Airbnb · ★★★★★ · traducida"},
+      {"text": "El apartamento está en una posición estratégica para visitar Nápoles. En el Vomero hay 3 funiculares y el metro, que permiten llegar a cualquier parte de la ciudad. […] Está limpio, los muebles son de diseño, todo es nuevo. Umberto es un anfitrión muy acogedor y la comunicación con él fue perfecta.", "meta": "Matteo · Italia · diciembre 2023 · Booking.com · 10/10 · traducida"}
+    ],
+    "links": [
+      {"text": "Las 80 opiniones en Airbnb", "url": "https://www.airbnb.es/rooms/53751766"},
+      {"text": "Las 35 opiniones en Booking.com", "url": "https://www.booking.com/hotel/it/cocomorghen-apartment.es.html"}
+    ]
+  },
+  "gallery": {"eyebrow": "Galería", "title": "Cada rincón, tal como es"},
+  "events": {
+    "eyebrow": "Eventos en Nápoles",
+    "title": "Qué pasa en la ciudad",
+    "guide_text": "Guía para quien ya ha reservado",
+    "guide_url": "https://drive.google.com/file/d/1TQOqy4E1RnYS18a_UfPIm-ZkYaluFXXl/view?usp=sharing",
+    "more": "Información y reservas"
+  },
+  "book": {
+    "eyebrow": "En nuestra web cuesta menos",
+    "title": "Elige las fechas, del resto nos ocupamos nosotros",
+    "text": "Reserva directamente con nosotros, sin comisiones de los portales. Introduce las fechas en la barra de reserva de abajo.",
+    "button": "Ver disponibilidad"
+  },
+  "footer": {
+    "city_line": "80129-Nápoles (IT)",
+    "quick_title": "Menú rápido",
+    "quick": {"suite": "Studio Suite", "gallery": "Galería", "location": "Ubicación", "area": "Barrio", "events": "Eventos en Nápoles"},
+    "guests_title": "Huéspedes",
+    "guests": {"book": "Reservar", "assistant": "Coco Assistant", "guide": "Guía del huésped", "contacts": "Contacto"},
+    "follow_title": "Síguenos",
+    "group_title": "Coco Group",
+    "soon": "muy pronto",
+    "legal": {"privacy": "Política de privacidad", "cookie": "Política de cookies", "terms": "Términos y condiciones", "prefs": "Preferencias de cookies"}
+  }
+}

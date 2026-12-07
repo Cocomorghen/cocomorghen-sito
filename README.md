@@ -6,3 +6,12 @@ Pubblicato su Netlify a ogni salvataggio (push) su questo repository.
 - Prenotazioni: motore ufficiale Beddy (widget `d61d85b06ed5b`).
 - Finché non è lanciato, il sito non è indicizzato (`netlify.toml`, `robots.txt`).
 - In questo repository non vanno password, token o chiavi private.
+
+## Come è fatto
+- `content/`: tutti i testi (it/en/es), le foto (`photos.json`), gli eventi e i dati della struttura. Si modificano dal pannello **/admin**.
+- `img/`, `logo/`: foto e loghi.
+- `src/`: stile (`styles.css`) e interazioni (`site.js`).
+- `build.mjs`: genera le pagine in `dist/` (Netlify lo esegue da solo a ogni salvataggio).
+- `admin/`: pannello Decap CMS; il login passa da GitHub tramite il provider OAuth di Netlify.
+
+Prova in locale: `node build.mjs`, poi aprire la cartella `dist/` con un server locale.

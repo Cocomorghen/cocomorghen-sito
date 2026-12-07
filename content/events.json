@@ -1,0 +1,96 @@
+{
+  "updated": "2026-12-06",
+  "note": "Solo eventi verificati su fonti ufficiali (cultura.gov.it, teatrosancarlo.it) o stampa nazionale. approved=true = approvato dal titolare (06/12/2026). Distanze a piedi da Google Maps, tempi con funicolare stimati.",
+  "events": [
+    {
+      "start": "2026-12-02", "end": "2026-12-10",
+      "title": {"it": "Luisa Miller di Verdi: apre la stagione del San Carlo", "en": "Verdi's Luisa Miller opens the San Carlo season", "es": "Luisa Miller de Verdi abre la temporada del San Carlo"},
+      "place": "Teatro di San Carlo",
+      "walk": {"it": "circa 20 min con la funicolare Centrale", "en": "about 20 min by the Centrale funicular", "es": "unos 20 min con el funicular Centrale"},
+      "text": {"it": "Nuova produzione con la regia di Davide Livermore e la direzione di Daniel Oren.", "en": "New production directed by Davide Livermore, conducted by Daniel Oren.", "es": "Nueva producción dirigida por Davide Livermore, con Daniel Oren al podio."},
+      "tag": {"it": "Opera", "en": "Opera", "es": "Ópera"},
+      "url": "https://www.teatrosancarlo.it/en/events/luisa-miller/",
+      "approved": true
+    },
+    {
+      "start": "2026-12-08", "time": "16:30",
+      "title": {"it": "Luminaria: si accendono gli alberi di Natale del Vomero", "en": "Luminaria: the Vomero Christmas trees light up", "es": "Luminaria: se encienden los árboles de Navidad del Vomero"},
+      "place": "Castel Sant'Elmo, Certosa di San Martino, Villa Floridiana",
+      "walk": {"it": "9–13 min a piedi", "en": "9–13 min walk", "es": "9–13 min a pie"},
+      "text": {"it": "Accensione dei tre alberi dei Musei nazionali del Vomero. In Villa Floridiana concerto di Fabiana Martone e del coro gospel Giassel Voices. La rassegna prosegue fino al 6 gennaio.", "en": "The three trees of the Vomero national museums are lit at once. At Villa Floridiana, a concert by Fabiana Martone and the Giassel Voices gospel choir. The festival runs until 6 January.", "es": "Encendido de los tres árboles de los Museos nacionales del Vomero. En Villa Floridiana, concierto de Fabiana Martone y el coro gospel Giassel Voices. El programa sigue hasta el 6 de enero."},
+      "tag": {"it": "Natale", "en": "Christmas", "es": "Navidad"},
+      "url": "https://cultura.gov.it/evento/luminaria-natale-insieme-ai-musei-nazionali-del-vomero",
+      "approved": true
+    },
+    {
+      "start": "2026-12-12", "time": "18:00",
+      "title": {"it": "In viaggio con Mr. Sax: le colonne sonore del cinema", "en": "In viaggio con Mr. Sax: great film soundtracks", "es": "In viaggio con Mr. Sax: bandas sonoras del cine"},
+      "place": "Castel Sant'Elmo",
+      "walk": {"it": "9 min a piedi", "en": "9 min walk", "es": "9 min a pie"},
+      "text": {"it": "Concerto del Duæ Siciliæ Saxophone Ensemble del Conservatorio San Pietro a Majella, per la rassegna Luminaria.", "en": "Concert by the Duæ Siciliæ Saxophone Ensemble of the San Pietro a Majella Conservatory, part of Luminaria.", "es": "Concierto del Duæ Siciliæ Saxophone Ensemble del Conservatorio San Pietro a Majella, dentro de Luminaria."},
+      "tag": {"it": "Concerto", "en": "Concert", "es": "Concierto"},
+      "url": "https://cultura.gov.it/evento/luminaria-natale-insieme-ai-musei-nazionali-del-vomero",
+      "approved": true
+    },
+    {
+      "start": "2026-12-13",
+      "title": {"it": "Mahler, Sinfonia n. 2 \"Resurrezione\"", "en": "Mahler, Symphony No. 2 \"Resurrection\"", "es": "Mahler, Sinfonía n.º 2 \"Resurrección\""},
+      "place": "Teatro di San Carlo",
+      "walk": {"it": "circa 20 min con la funicolare Centrale", "en": "about 20 min by the Centrale funicular", "es": "unos 20 min con el funicular Centrale"},
+      "text": {"it": "Orchestra e Coro del Teatro di San Carlo diretti da Pietari Inkinen.", "en": "Orchestra and Chorus of the Teatro di San Carlo, conducted by Pietari Inkinen.", "es": "Orquesta y Coro del Teatro di San Carlo, dirigidos por Pietari Inkinen."},
+      "tag": {"it": "Concerto", "en": "Concert", "es": "Concierto"},
+      "url": "https://www.teatrosancarlo.it/en/events/pietari-inkinen/",
+      "approved": true
+    },
+    {
+      "start": "2026-12-17",
+      "title": {"it": "Gala Domingo", "en": "Gala Domingo", "es": "Gala Domingo"},
+      "place": "Teatro di San Carlo",
+      "walk": {"it": "circa 20 min con la funicolare Centrale", "en": "about 20 min by the Centrale funicular", "es": "unos 20 min con el funicular Centrale"},
+      "text": {"it": "Plácido Domingo e Sonya Yoncheva, 55 anni dopo il debutto di Domingo al San Carlo. Dirige Leonardo Sini.", "en": "Plácido Domingo and Sonya Yoncheva, 55 years after Domingo's San Carlo debut. Conducted by Leonardo Sini.", "es": "Plácido Domingo y Sonya Yoncheva, 55 años después del debut de Domingo en el San Carlo. Dirige Leonardo Sini."},
+      "tag": {"it": "Concerto", "en": "Concert", "es": "Concierto"},
+      "url": "https://www.teatrosancarlo.it/en/events/gala-domingo/",
+      "approved": true
+    },
+    {
+      "start": "2026-12-22", "end": "2027-01-05",
+      "title": {"it": "Lo Schiaccianoci", "en": "The Nutcracker", "es": "El Cascanueces"},
+      "place": "Teatro di San Carlo",
+      "walk": {"it": "circa 20 min con la funicolare Centrale", "en": "about 20 min by the Centrale funicular", "es": "unos 20 min con el funicular Centrale"},
+      "text": {"it": "Il balletto di Čajkovskij, tradizione delle feste al San Carlo, anche in matinée.", "en": "Tchaikovsky's ballet, a San Carlo holiday tradition, with matinee performances too.", "es": "El ballet de Chaikovski, tradición navideña del San Carlo, también en función matinal."},
+      "tag": {"it": "Balletto", "en": "Ballet", "es": "Ballet"},
+      "url": "https://www.teatrosancarlo.it/en/events/the-nutcracker-2/",
+      "approved": true
+    },
+    {
+      "start": "2026-12-23", "time": "16:30",
+      "title": {"it": "A Christmas Night: il Natale in musica", "en": "A Christmas Night: Christmas in music", "es": "A Christmas Night: la Navidad en música"},
+      "place": "Certosa di San Martino",
+      "walk": {"it": "12 min a piedi", "en": "12 min walk", "es": "12 min a pie"},
+      "text": {"it": "La Napoli Nord Big Band suona le melodie natalizie più amate, per la rassegna Luminaria.", "en": "The Napoli Nord Big Band plays the best-loved Christmas melodies, part of Luminaria.", "es": "La Napoli Nord Big Band interpreta las melodías navideñas más queridas, dentro de Luminaria."},
+      "tag": {"it": "Concerto", "en": "Concert", "es": "Concierto"},
+      "url": "https://cultura.gov.it/evento/luminaria-natale-insieme-ai-musei-nazionali-del-vomero",
+      "approved": true
+    },
+    {
+      "start": "2026-12-31", "time": "21:00",
+      "title": {"it": "Capodanno in Piazza del Plebiscito", "en": "New Year's Eve in Piazza del Plebiscito", "es": "Nochevieja en la Piazza del Plebiscito"},
+      "place": "Piazza del Plebiscito",
+      "walk": {"it": "circa 20 min con la funicolare Centrale", "en": "about 20 min by the Centrale funicular", "es": "unos 20 min con el funicular Centrale"},
+      "text": {"it": "Concerto con Marco Mengoni, Angelina Mango e Sayf, fino alle 2 di notte.", "en": "Concert with Marco Mengoni, Angelina Mango and Sayf, until 2am.", "es": "Concierto con Marco Mengoni, Angelina Mango y Sayf, hasta las 2 de la madrugada."},
+      "tag": {"it": "Ingresso libero", "en": "Free entry", "es": "Entrada libre"},
+      "url": "https://www.dire.it/02-12-2026/1296098-capodanno-a-napoli-si-festeggera-con-marco-mengoni-e-angelina-mango-sul-palco-del-plebiscito/",
+      "approved": true
+    },
+    {
+      "start": "2027-01-17", "end": "2027-01-24",
+      "title": {"it": "Madama Butterfly di Puccini", "en": "Puccini's Madama Butterfly", "es": "Madama Butterfly de Puccini"},
+      "place": "Teatro di San Carlo",
+      "walk": {"it": "circa 20 min con la funicolare Centrale", "en": "about 20 min by the Centrale funicular", "es": "unos 20 min con el funicular Centrale"},
+      "text": {"it": "Regia di Ferzan Özpetek, direzione di Francesco Ivan Ciampa.", "en": "Directed by Ferzan Özpetek, conducted by Francesco Ivan Ciampa.", "es": "Dirección escénica de Ferzan Özpetek, musical de Francesco Ivan Ciampa."},
+      "tag": {"it": "Opera", "en": "Opera", "es": "Ópera"},
+      "url": "https://www.teatrosancarlo.it/en/events/madama-butterfly/",
+      "approved": true
+    }
+  ]
+}
