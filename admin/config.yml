@@ -371,6 +371,22 @@ collections:
         file: content/es.json
         fields: *testi
 
+  # ------------------------------------------------------------------ PAGINE LEGALI
+  - name: legali
+    label: Pagine legali
+    description: "Privacy, cookie e termini nelle tre lingue. Ogni modifica va fatta in tutte e tre le lingue e va aggiornata la data. Scrittura: riga vuota = nuovo paragrafo; '## ' = titolo; '### ' = sottotitolo; '- voce | dettaglio' = elenco; **grassetto**; [testo](indirizzo) = link."
+    editor: {preview: false}
+    files:
+      - {name: privacy_it, label: "Privacy · Italiano", file: content/legal/privacy.it.md, fields: &legale [{name: title, label: Titolo, widget: string}, {name: description, label: "Descrizione per Google", widget: string}, {name: updated, label: "Ultimo aggiornamento", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false}, {name: body, label: Testo, widget: text}]}
+      - {name: privacy_en, label: "Privacy · Inglese", file: content/legal/privacy.en.md, fields: *legale}
+      - {name: privacy_es, label: "Privacy · Spagnolo", file: content/legal/privacy.es.md, fields: *legale}
+      - {name: cookie_it, label: "Cookie · Italiano", file: content/legal/cookie.it.md, fields: *legale}
+      - {name: cookie_en, label: "Cookie · Inglese", file: content/legal/cookie.en.md, fields: *legale}
+      - {name: cookie_es, label: "Cookie · Spagnolo", file: content/legal/cookie.es.md, fields: *legale}
+      - {name: terms_it, label: "Termini · Italiano", file: content/legal/terms.it.md, fields: *legale}
+      - {name: terms_en, label: "Termini · Inglese", file: content/legal/terms.en.md, fields: *legale}
+      - {name: terms_es, label: "Termini · Spagnolo", file: content/legal/terms.es.md, fields: *legale}
+
   # ------------------------------------------------------------------ DATI STRUTTURA
   - name: dati
     label: Dati della struttura
@@ -394,13 +410,10 @@ collections:
           - {name: cocotrullo, label: "Link Cocotrullo", widget: string}
           - {name: maps, label: "Link Google Maps", widget: string}
           - {name: cin, label: CIN, widget: string}
-          - {name: company, label: Società, widget: string}
+          - {name: company, label: "Gestore (piè di pagina: By ...)", widget: string}
           - {name: credits, label: Crediti, widget: string}
           - {name: checkin, label: "Check-in dalle", widget: string}
           - {name: checkout, label: "Check-out entro le", widget: string}
-          - {name: privacy_url, label: "Link pagina Privacy (lasciare vuoto finché non esiste)", widget: string, required: false}
-          - {name: cookie_url, label: "Link pagina Cookie (lasciare vuoto finché non esiste)", widget: string, required: false}
-          - {name: terms_url, label: "Link pagina Termini (lasciare vuoto finché non esiste)", widget: string, required: false}
           - {name: gtm_id, label: "Codice Google Tag Manager (tecnico, si attiva solo con il consenso del visitatore)", widget: string, required: false, pattern: ['^$|^GTM-[A-Z0-9]+$', "Formato: GTM-XXXXXXX"]}
           - {name: base_url, label: "Indirizzo del sito (tecnico)", widget: string}
           - {name: beddy_widget, label: "Codice mascherina Beddy (tecnico)", widget: string}

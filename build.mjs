@@ -11,27 +11,71 @@ const photos = read('content/photos.json');
 const LANGS = ['it', 'en', 'es'];
 const PATH = { it: '/', en: '/en/', es: '/es/' };
 const OG_LOCALE = { it: 'it_IT', en: 'en_GB', es: 'es_ES' };
+// pagine legali: testi in content/legal/<pagina>.<lingua>.md, indirizzi per lingua
+const LEGAL = {
+  privacy: { it: 'privacy', en: 'privacy', es: 'privacidad' },
+  cookie: { it: 'cookie-policy', en: 'cookie-policy', es: 'politica-de-cookies' },
+  terms: { it: 'termini', en: 'terms', es: 'terminos' },
+};
+const routePath = (L, key) => key === 'home' ? PATH[L] : `${PATH[L]}${LEGAL[key][L]}/`;
+const DATE_LOCALE = { it: 'it-IT', en: 'en-GB', es: 'es-ES' };
+const UPDATED = { it: 'Ultimo aggiornamento', en: 'Last updated', es: 'Última actualización' };
+const BACK = { it: 'Torna alla home', en: 'Back to the home page', es: 'Volver al inicio' };
 
 // ---------- utilità ----------
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-// testo breve con **grassetto** e *corsivo*
-const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<em>$1</em>');
-// testo lungo: paragrafi separati da riga vuota; "- voce | dettaglio" = elenco; "> nota" = nota piccola
-function md(s) {
+// testo breve con **grassetto**, *corsivo* e [link](indirizzo)
+const safeHref = (u) => (/^(https?:\/\/|mailto:|tel:|\/)/i.test(u) ? u : '#');
+const inline = (s) => esc(s)
+  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, txt, url) => {
+    const href = safeHref(url.replace(/&amp;/g, '&'));
+    const extl = /^https?:/i.test(href) ? ' target="_blank" rel="noopener"' : '';
+    return `<a href="${esc(href)}"${extl}>${txt}</a>`;
+  })
+  .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+// testo lungo: paragrafi separati da riga vuota; "## titolo"; "- voce | dettaglio" = elenco; "> nota" = nota piccola
+function md(s, listClass = 'garages') {
   return String(s ?? '').replace(/\r/g, '').split(/\n{2,}/).map((block) => {
     const lines = block.split('\n').filter((l) => l.trim());
     if (!lines.length) return '';
-    if (lines.every((l) => l.trim().startsWith('- '))) {
-      return '<ul class="garages">' + lines.map((l) => {
-        const [main, detail] = l.trim().slice(2).split(' | ');
+    const out = [];
+    let para = [], list = [];
+    const flushP = () => { if (para.length) out.push('<p>' + para.map(inline).join('<br>') + '</p>'); para = []; };
+    const flushL = () => {
+      if (list.length) out.push(`<ul class="${listClass}">` + list.map((l) => {
+        const [main, detail] = l.split(' | ');
         return '<li>' + inline(main) + (detail ? '<span>' + inline(detail) + '</span>' : '') + '</li>';
-      }).join('') + '</ul>';
+      }).join('') + '</ul>');
+      list = [];
+    };
+    for (const raw of lines) {
+      const l = raw.trim();
+      const h = l.match(/^(#{2,3}) (.+)$/);
+      if (h) { flushP(); flushL(); out.push(`<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`); }
+      else if (l.startsWith('- ')) { flushP(); list.push(l.slice(2)); }
+      else if (l.startsWith('> ')) { flushP(); flushL(); out.push('<p class="note-s">' + inline(l.slice(2)) + '</p>'); }
+      else { flushL(); para.push(l); }
     }
-    if (lines.every((l) => l.trim().startsWith('> '))) {
-      return '<p class="note-s">' + lines.map((l) => inline(l.trim().slice(2))).join('<br>') + '</p>';
-    }
-    return '<p>' + lines.map(inline).join('<br>') + '</p>';
+    flushP(); flushL();
+    return out.join('');
   }).join('');
+}
+// file .md con intestazione (title, description, updated) tra due righe ---
+function readMd(file) {
+  const raw = readFileSync(file, 'utf8').replace(/\r/g, '');
+  const m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  const data = {};
+  // intestazione YAML semplice; accetta anche i testi su più righe (">-", "|") che il pannello può scrivere
+  let key = null;
+  if (m) m[1].split('\n').forEach((l) => {
+    const kv = l.match(/^([A-Za-z_]+):\s*(.*)$/);
+    if (kv) { key = kv[1]; data[key] = /^[>|][-+]?$/.test(kv[2]) ? '' : kv[2]; }
+    else if (key && /^\s+\S/.test(l)) data[key] = (data[key] ? data[key] + ' ' : '') + l.trim();
+  });
+  for (const k of Object.keys(data)) data[k] = data[k].trim().replace(/^(["'])([\s\S]*)\1$/, '$2').replace(/''/g, "'");
+  if (data.updated) data.updated = data.updated.slice(0, 10);
+  data.body = m ? m[2] : raw;
+  return data;
 }
 const icon = (id, extra = '') => `<svg class="i"${extra} aria-hidden="true"><use href="#i-${esc(id)}"/></svg>`;
 const ext = 'target="_blank" rel="noopener"';
@@ -105,9 +149,9 @@ gtag('consent','update',{analytics_storage:c.a?'granted':'denied',ad_storage:c.m
 </script>`;
 }
 
-function consentBanner(t) {
+function consentBanner(t, L) {
   const c = t.consent;
-  const policy = site.cookie_url ? ` <a href="${esc(site.cookie_url)}">${esc(c.policy)}</a>` : '';
+  const policy = ` <a href="${routePath(L, 'cookie')}">${esc(c.policy)}</a>`;
   const row = (id, title, text, fixed) => `<div class="cc-row"><div><b>${esc(title)}</b><p>${esc(text)}</p></div>${fixed
     ? `<span class="cc-always">${esc(c.always)}</span>`
     : `<label class="cc-switch"><input type="checkbox" data-cc="${id}"><span aria-hidden="true"></span><span class="cc-sr">${esc(title)}</span></label>`}</div>`;
@@ -130,74 +174,15 @@ function consentBanner(t) {
 </div>`;
 }
 
-// ---------- pagina ----------
-function page(L, assets) {
-  const t = read(`content/${L}.json`);
-  const u = t.ui;
-  const p = PATH[L];
-  const hreflang = LANGS.map((x) => `<link rel="alternate" hreflang="${x}" href="${site.base_url}${PATH[x]}">`).join('') +
-    `<link rel="alternate" hreflang="x-default" href="${site.base_url}/">`;
-  const langNav = LANGS.map((x) => `<a href="${PATH[x]}" hreflang="${x}" lang="${x}"${x === L ? ' aria-current="page"' : ''}>${x.toUpperCase()}</a>`).join('');
 
+function homeMain(t, L, u) {
   const slider = photos.slider || [];
   const half = Math.ceil(slider.length / 2);
   const row = (items) => {
     const figs = (hidden) => items.map((ph) => `<figure${hidden ? ' aria-hidden="true"' : ''}><img src="${esc(ph.src)}" alt="${hidden ? '' : esc(alt(ph, L))}" width="300" height="200" loading="lazy"></figure>`).join('');
     return figs(false) + figs(true);
   };
-
-  const guests = t.footer.guests;
-  const q = t.footer.quick;
-  const legal = t.footer.legal;
-  const legalLinks = [['privacy', site.privacy_url], ['cookie', site.cookie_url], ['terms', site.terms_url]]
-    .map(([k, url]) => url ? `<a href="${esc(url)}">${esc(legal[k])}</a>` : '').join('');
-
-  return `<!doctype html>
-<html lang="${L}"${site.gtm_id ? ` data-gtm="${esc(site.gtm_id)}"` : ""}>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(t.meta.title)}</title>
-<meta name="description" content="${esc(t.meta.description)}">
-<link rel="canonical" href="${site.base_url}${p}">
-${hreflang}
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="${esc(site.name)}">
-<meta property="og:title" content="${esc(t.meta.title)}">
-<meta property="og:description" content="${esc(t.meta.description)}">
-<meta property="og:url" content="${site.base_url}${p}">
-<meta property="og:image" content="${site.base_url}${esc(photos.hero.src)}">
-<meta property="og:locale" content="${OG_LOCALE[L]}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F5F4F0">
-<link rel="icon" href="/logo/favicon.svg" type="image/svg+xml">
-${consentHead()}
-<link rel="preload" as="font" type="font/woff2" href="/fonts/josefin-sans-latin.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-latin.woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=${assets.css}">
-<link rel="preload" as="image" href="${esc(photos.hero.src)}">
-${jsonLd(t, L)}
-</head>
-<body>
-${sprite}
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="${p}#top" aria-label="${esc(u.brand_label)}">
-      <picture><source media="(max-width:720px)" srcset="/logo/cocomorghen-header-mobile.svg"><img src="/logo/cocomorghen-header.svg" alt="${esc(site.name)}" width="410" height="85"></picture>
-    </a>
-    <ul id="navlinks" aria-label="${esc(u.nav_label)}">
-      <li><a href="#suite">${esc(t.nav.suite)}</a></li>
-      <li><a href="#arrivare">${esc(t.nav.location)}</a></li>
-      <li><a href="#galleria">${esc(t.nav.gallery)}</a></li>
-      <li><a href="#eventi">${esc(t.nav.events)}</a></li>
-    </ul>
-    <nav class="lang" aria-label="${esc(u.lang_label)}">${langNav}</nav>
-    <a class="btn" href="${esc(site.beddy_page)}" data-book="header">${esc(u.book)}</a>
-    <button class="menu" type="button" aria-label="${esc(u.menu_open)}" aria-controls="navlinks" aria-expanded="false">${icon('menu')}</button>
-  </div>
-</header>
-
-<main id="top">
+  return `<main id="top">
 <section class="hero" style="padding-block:0">
   <div class="wrap">
     <div class="hero-visual">
@@ -285,7 +270,88 @@ ${sprite}
     <div class="cta"><p>${inline(t.book.text)}</p><a class="btn" href="${esc(site.beddy_page)}" data-book="final">${esc(t.book.button)}</a></div>
   </div>
 </section>
-</main>
+</main>`;
+}
+
+function legalMain(doc, L, p) {
+  const d = doc.updated ? new Date(doc.updated + 'T12:00:00').toLocaleDateString(DATE_LOCALE[L], { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  return `<main id="top" class="legal-page">
+<section>
+  <div class="wrap">
+    <p class="eyebrow"><a href="${p}">${esc(BACK[L])}</a></p>
+    <h1>${esc(doc.title)}</h1>
+    ${d ? `<p class="updated">${esc(UPDATED[L])}: ${esc(d)}</p>` : ''}
+    <div class="prose">${md(doc.body, 'legal-list')}</div>
+  </div>
+</section>
+</main>`;
+}
+
+// ---------- pagina ----------
+function page(L, assets, key = 'home') {
+  const t = read(`content/${L}.json`);
+  const u = t.ui;
+  const p = PATH[L];
+  const home = key === 'home';
+  const doc = home ? null : readMd(`content/legal/${key}.${L}.md`);
+  const here = routePath(L, key);
+  const metaTitle = home ? t.meta.title : `${doc.title} · ${site.name}`;
+  const metaDesc = home ? t.meta.description : (doc.description || t.meta.description);
+  const hreflang = LANGS.map((x) => `<link rel="alternate" hreflang="${x}" href="${site.base_url}${routePath(x, key)}">`).join('') +
+    `<link rel="alternate" hreflang="x-default" href="${site.base_url}${routePath('it', key)}">`;
+  const langNav = LANGS.map((x) => `<a href="${routePath(x, key)}" hreflang="${x}" lang="${x}"${x === L ? ' aria-current="page"' : ''}>${x.toUpperCase()}</a>`).join('');
+
+  const guests = t.footer.guests;
+  const q = t.footer.quick;
+  const legal = t.footer.legal;
+  const legalLinks = ['privacy', 'cookie', 'terms']
+    .map((k) => `<a href="${routePath(L, k)}"${k === key ? ' aria-current="page"' : ''}>${esc(legal[k])}</a>`).join('');
+
+  return `<!doctype html>
+<html lang="${L}"${site.gtm_id ? ` data-gtm="${esc(site.gtm_id)}"` : ""}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${esc(metaTitle)}</title>
+<meta name="description" content="${esc(metaDesc)}">
+<link rel="canonical" href="${site.base_url}${here}">
+${hreflang}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:title" content="${esc(metaTitle)}">
+<meta property="og:description" content="${esc(metaDesc)}">
+<meta property="og:url" content="${site.base_url}${here}">
+<meta property="og:image" content="${site.base_url}${esc(photos.hero.src)}">
+<meta property="og:locale" content="${OG_LOCALE[L]}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F4F0">
+<link rel="icon" href="/logo/favicon.svg" type="image/svg+xml">
+${consentHead()}
+<link rel="preload" as="font" type="font/woff2" href="/fonts/josefin-sans-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-latin.woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=${assets.css}">
+${home ? `<link rel="preload" as="image" href="${esc(photos.hero.src)}">\n${jsonLd(t, L)}` : ''}
+</head>
+<body>
+${sprite}
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="${p}#top" aria-label="${esc(u.brand_label)}">
+      <picture><source media="(max-width:720px)" srcset="/logo/cocomorghen-header-mobile.svg"><img src="/logo/cocomorghen-header.svg" alt="${esc(site.name)}" width="410" height="85"></picture>
+    </a>
+    <ul id="navlinks" aria-label="${esc(u.nav_label)}">
+      <li><a href="${p}#suite">${esc(t.nav.suite)}</a></li>
+      <li><a href="${p}#arrivare">${esc(t.nav.location)}</a></li>
+      <li><a href="${p}#galleria">${esc(t.nav.gallery)}</a></li>
+      <li><a href="${p}#eventi">${esc(t.nav.events)}</a></li>
+    </ul>
+    <nav class="lang" aria-label="${esc(u.lang_label)}">${langNav}</nav>
+    <a class="btn" href="${esc(site.beddy_page)}" data-book="header">${esc(u.book)}</a>
+    <button class="menu" type="button" aria-label="${esc(u.menu_open)}" aria-controls="navlinks" aria-expanded="false">${icon('menu')}</button>
+  </div>
+</header>
+
+${home ? homeMain(t, L, u) : legalMain(doc, L, p)}
 
 <footer>
   <div class="wrap">
@@ -298,7 +364,7 @@ ${sprite}
         <a href="${esc(site.whatsapp_link)}" ${ext} data-contact="whatsapp" data-loc="footer">${icon('messaggio')}WhatsApp ${esc(site.phone)}</a>
       </p>
     </div>
-    <div><h3>${esc(t.footer.quick_title)}</h3><ul><li><a href="#suite">${esc(q.suite)}</a></li><li><a href="#galleria">${esc(q.gallery)}</a></li><li><a href="#arrivare">${esc(q.location)}</a></li><li><a href="#quartiere">${esc(q.area)}</a></li><li><a href="#eventi">${esc(q.events)}</a></li></ul></div>
+    <div><h3>${esc(t.footer.quick_title)}</h3><ul><li><a href="${p}#suite">${esc(q.suite)}</a></li><li><a href="${p}#galleria">${esc(q.gallery)}</a></li><li><a href="${p}#arrivare">${esc(q.location)}</a></li><li><a href="${p}#quartiere">${esc(q.area)}</a></li><li><a href="${p}#eventi">${esc(q.events)}</a></li></ul></div>
     <div><h3>${esc(t.footer.guests_title)}</h3><ul><li><a href="${esc(site.beddy_page)}" data-book="footer">${esc(guests.book)}</a></li><li><a href="${esc(t.events.guide_url)}" ${ext}>${esc(guests.assistant)}</a></li><li><a href="${esc(t.events.guide_url)}" ${ext}>${esc(guests.guide)}</a></li><li><a href="#contatti">${esc(guests.contacts)}</a></li></ul></div>
     <div><h3>${esc(t.footer.follow_title)}</h3><ul><li><a href="${esc(site.instagram)}" ${ext}>Instagram</a></li></ul>
       <h3 style="margin-top:28px">${esc(t.footer.group_title)}</h3><ul><li>CocoSea <span class="soon">· ${esc(t.footer.soon)}</span></li><li><a href="${esc(site.cocotrullo)}" ${ext}>Cocotrullo</a></li></ul></div>
@@ -318,7 +384,7 @@ ${sprite}
     <div class="bbar-fallback"><a class="btn" href="${esc(site.beddy_page)}" ${ext}>${esc(t.book.button)}</a></div>
   </div>
 </div>
-${consentBanner(t)}
+${consentBanner(t, L)}
 <script charset="UTF-8" defer src="https://cdn.beddy.io/bol-v2/prod/beddy-bar-web-component.js"></script>
 <script defer src="/site.js?v=${assets.js}"></script>
 </body>
@@ -337,17 +403,18 @@ cpSync('content/events.json', `${OUT}/events.json`);
 cpSync('robots.txt', `${OUT}/robots.txt`);
 const assets = { css: createHash('sha1').update(css).digest('hex').slice(0, 8), js: hash('src/site.js') };
 
-for (const L of LANGS) {
-  const dir = L === 'it' ? OUT : `${OUT}/${L}`;
+const ROUTES = ['home', ...Object.keys(LEGAL)];
+for (const L of LANGS) for (const key of ROUTES) {
+  const dir = OUT + routePath(L, key);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(`${dir}/index.html`, page(L, assets));
+  writeFileSync(`${dir}index.html`, page(L, assets, key));
 }
 
 // sitemap (verrà usata al lancio, quando robots.txt sarà aperto)
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${LANGS.map((L) => `  <url><loc>${site.base_url}${PATH[L]}</loc><lastmod>${today}</lastmod>${LANGS.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${site.base_url}${PATH[x]}"/>`).join('')}</url>`).join('\n')}
+${ROUTES.flatMap((key) => LANGS.map((L) => `  <url><loc>${site.base_url}${routePath(L, key)}</loc><lastmod>${today}</lastmod>${LANGS.map((x) => `<xhtml:link rel="alternate" hreflang="${x}" href="${site.base_url}${routePath(x, key)}"/>`).join('')}</url>`)).join('\n')}
 </urlset>
 `);
-console.log('Sito generato in', OUT, '→', LANGS.map((L) => PATH[L]).join(' '));
+console.log('Sito generato in', OUT, '→', LANGS.flatMap((L) => ROUTES.map((k) => routePath(L, k))).join(' '));

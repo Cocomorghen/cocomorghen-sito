@@ -141,7 +141,7 @@
   if (box) {
     var hide = function () {
       var s = document.getElementById('eventi'); if (s) s.hidden = true;
-      document.querySelectorAll('a[href="#eventi"]').forEach(function (a) { (a.closest('li') || a).hidden = true; });
+      document.querySelectorAll('a[href$="#eventi"]').forEach(function (a) { (a.closest('li') || a).hidden = true; });
     };
     var L = (document.documentElement.lang || 'it').slice(0, 2);
     var loc = { it: 'it-IT', en: 'en-GB', es: 'es-ES' }[L] || 'it-IT';
