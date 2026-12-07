@@ -102,7 +102,21 @@
       }).observe(bar);
       mobile.addEventListener && mobile.addEventListener('change', function () { if (mobile.matches) document.body.style.paddingBottom = ''; });
     }
-    var setOpen = function (o) { bar.classList.toggle('open', o); if (mbBtn) mbBtn.setAttribute('aria-expanded', String(o)); };
+    // altezza delle barre fisse in basso: serve a tenere sopra di esse il bollino che Netlify aggiunge da solo
+    var mbar = document.querySelector('.mbar');
+    var bottomUi = function () {
+      var h = 0;
+      [bar, mbar].forEach(function (el) {
+        if (!el || getComputedStyle(el).display === 'none') return;
+        var r = el.getBoundingClientRect();
+        if (r.height && r.top < window.innerHeight) h = Math.max(h, window.innerHeight - r.top);
+      });
+      document.documentElement.style.setProperty('--bottom-ui', Math.round(h) + 'px');
+    };
+    bottomUi();
+    window.addEventListener('resize', bottomUi);
+    if (window.ResizeObserver) { var ro = new ResizeObserver(bottomUi); ro.observe(bar); if (mbar) ro.observe(mbar); }
+    var setOpen = function (o) { bar.classList.toggle('open', o); if (mbBtn) mbBtn.setAttribute('aria-expanded', String(o)); setTimeout(bottomUi, 350); };
     document.querySelectorAll('[data-book]').forEach(function (b) {
       b.addEventListener('click', function (e) {
         var failed = bar.classList.contains('failed');

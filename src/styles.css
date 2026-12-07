@@ -302,3 +302,6 @@ body{padding-bottom:110px}
 .legal-list li{border-left:2px solid var(--blu);padding-left:14px}
 .legal-list li span{display:block;font-size:15px;color:#55555a}
 .legal a[aria-current]{text-decoration:underline}
+
+/* bollino "Powered by Netlify" (aggiunto da Netlify sul piano gratuito): resta visibile ma sopra le barre di prenotazione */
+#nl-badge-frame{bottom:var(--bottom-ui,0px)!important}
