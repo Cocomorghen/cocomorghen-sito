@@ -1,0 +1,4 @@
+Font del sito CocoMorghen, serviti direttamente dal sito (niente richieste ai server di Google).
+- Josefin Sans (Santiago Orozco) e DM Sans (Colophon Foundry): licenza SIL Open Font License 1.1,
+  uso libero anche commerciale: https://openfontlicense.org
+- File scaricati da Google Fonts il 07/12/2026, sottoinsiemi latin e latin-ext (italiano, inglese, spagnolo).

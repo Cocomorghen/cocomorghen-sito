@@ -9,8 +9,8 @@ Pubblicato su Netlify a ogni salvataggio (push) su questo repository.
 
 ## Come è fatto
 - `content/`: tutti i testi (it/en/es), le foto (`photos.json`), gli eventi e i dati della struttura. Si modificano dal pannello **/admin**.
-- `img/`, `logo/`: foto e loghi.
-- `src/`: stile (`styles.css`) e interazioni (`site.js`).
+- `img/`, `logo/`, `fonts/`: foto, loghi e font (serviti dal sito, nessuna richiesta a Google Fonts).
+- `src/`: stile (`fonts.css`, `styles.css`) e interazioni (`site.js`: menu, galleria, eventi, banner cookie, Google Tag Manager solo dopo il consenso).
 - `build.mjs`: genera le pagine in `dist/` (Netlify lo esegue da solo a ogni salvataggio).
 - `admin/`: pannello Decap CMS; il login passa da GitHub tramite il provider OAuth di Netlify.
 

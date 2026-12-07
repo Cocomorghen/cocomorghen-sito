@@ -340,6 +340,28 @@ collections:
                   - {name: cookie, label: Cookie, widget: string}
                   - {name: terms, label: Termini, widget: string}
                   - {name: prefs, label: "Preferenze cookie", widget: string}
+          - name: consent
+            label: "Banner dei cookie"
+            widget: object
+            collapsed: true
+            fields:
+              - {name: label, label: "Nome del banner (per lettori di schermo)", widget: string}
+              - {name: title, label: Titolo, widget: string}
+              - {name: text, label: Testo, widget: text}
+              - {name: beddy, label: "Nota sulla finestra di prenotazione Beddy", widget: text}
+              - {name: accept, label: "Pulsante Accetta tutti", widget: string}
+              - {name: reject, label: "Pulsante Rifiuta", widget: string}
+              - {name: customize, label: "Pulsante Personalizza", widget: string}
+              - {name: save, label: "Pulsante Salva le scelte", widget: string}
+              - {name: close, label: "Pulsante X (per lettori di schermo)", widget: string}
+              - {name: policy, label: "Testo del link alla cookie policy", widget: string}
+              - {name: necessary, label: "Categoria Necessari", widget: string}
+              - {name: necessary_text, label: "Descrizione Necessari", widget: text}
+              - {name: analytics, label: "Categoria Statistiche", widget: string}
+              - {name: analytics_text, label: "Descrizione Statistiche", widget: text}
+              - {name: marketing, label: "Categoria Marketing", widget: string}
+              - {name: marketing_text, label: "Descrizione Marketing", widget: text}
+              - {name: always, label: "Scritta «Sempre attivi»", widget: string}
       - name: en
         label: Inglese (/en/)
         file: content/en.json
@@ -379,6 +401,7 @@ collections:
           - {name: privacy_url, label: "Link pagina Privacy (lasciare vuoto finché non esiste)", widget: string, required: false}
           - {name: cookie_url, label: "Link pagina Cookie (lasciare vuoto finché non esiste)", widget: string, required: false}
           - {name: terms_url, label: "Link pagina Termini (lasciare vuoto finché non esiste)", widget: string, required: false}
+          - {name: gtm_id, label: "Codice Google Tag Manager (tecnico, si attiva solo con il consenso del visitatore)", widget: string, required: false, pattern: ['^$|^GTM-[A-Z0-9]+$', "Formato: GTM-XXXXXXX"]}
           - {name: base_url, label: "Indirizzo del sito (tecnico)", widget: string}
           - {name: beddy_widget, label: "Codice mascherina Beddy (tecnico)", widget: string}
           - {name: beddy_page, label: "Pagina di prenotazione Beddy (tecnico)", widget: string}

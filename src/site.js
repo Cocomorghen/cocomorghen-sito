@@ -2,6 +2,77 @@
 (function () {
   'use strict';
   var mobile = window.matchMedia('(max-width:720px)');
+  var track = function (o) { (window.dataLayer = window.dataLayer || []).push(o); };
+
+  /* consenso cookie + Google Tag Manager.
+     - di default tutto è negato (vedi lo script nell'<head>);
+     - GTM si carica SOLO dopo che il visitatore accetta almeno Statistiche o Marketing;
+     - la scelta vale 6 mesi, poi il banner ricompare; si cambia da "Preferenze cookie" nel piè di pagina. */
+  var cc = document.getElementById('cc');
+  var gtmLoaded = false;
+  var loadGTM = function () {
+    var id = document.documentElement.getAttribute('data-gtm');
+    if (gtmLoaded || !id) return;
+    gtmLoaded = true;
+    track({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(id);
+    document.head.appendChild(s);
+  };
+  var applyConsent = function (c) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('consent', 'update', {
+        analytics_storage: c.a ? 'granted' : 'denied',
+        ad_storage: c.m ? 'granted' : 'denied', ad_user_data: c.m ? 'granted' : 'denied', ad_personalization: c.m ? 'granted' : 'denied'
+      });
+    }
+    if (c.a || c.m) loadGTM();
+  };
+  if (cc) {
+    var boxes = { a: cc.querySelector('[data-cc="a"]'), m: cc.querySelector('[data-cc="m"]') };
+    var prefs = cc.querySelector('.cc-prefs'), saveBtn = cc.querySelector('[data-cc-act="save"]'), custBtn = cc.querySelector('[data-cc-act="customize"]');
+    var lastFocus = null;
+    var openCC = function (detailed) {
+      var c = window.cmConsent || { a: false, m: false };
+      boxes.a.checked = !!c.a; boxes.m.checked = !!c.m;
+      prefs.hidden = !detailed; saveBtn.hidden = !detailed; custBtn.hidden = !!detailed;
+      cc.hidden = false;
+    };
+    var closeCC = function () { cc.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); };
+    var store = function (a, m) {
+      var c = { v: 1, t: Date.now(), a: !!a, m: !!m };
+      window.cmConsent = c;
+      try { localStorage.setItem('cm_consent', JSON.stringify(c)); } catch (e) {}
+      applyConsent(c);
+      track({ event: 'consent_choice', consent_analytics: c.a, consent_marketing: c.m });
+      closeCC();
+    };
+    cc.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cc-act]'); if (!b) return;
+      var act = b.getAttribute('data-cc-act');
+      if (act === 'accept') store(true, true);
+      else if (act === 'reject') store(false, false);
+      else if (act === 'save') store(boxes.a.checked, boxes.m.checked);
+      else if (act === 'customize') { openCC(true); boxes.a.focus(); }
+    });
+    cc.addEventListener('keydown', function (e) { if (e.key === 'Escape') store(false, false); });
+    document.querySelectorAll('.cc-open').forEach(function (b) {
+      b.addEventListener('click', function () { lastFocus = b; openCC(true); cc.querySelector('h2').setAttribute('tabindex', '-1'); cc.querySelector('h2').focus(); });
+    });
+    if (window.cmConsent) applyConsent(window.cmConsent); else openCC(false);
+  }
+
+  /* statistiche: clic sui contatti e prima visione della suite (inviati a Google solo se c'è il consenso) */
+  document.querySelectorAll('[data-contact]').forEach(function (a) {
+    a.addEventListener('click', function () { track({ event: 'click_' + a.getAttribute('data-contact'), contact_location: a.getAttribute('data-loc') || '' }); });
+  });
+  var suite = document.getElementById('suite');
+  if (suite && window.IntersectionObserver) {
+    var seen = new IntersectionObserver(function (en) {
+      if (en.some(function (x) { return x.isIntersecting; })) { track({ event: 'view_accommodation' }); seen.disconnect(); }
+    }, { threshold: 0.3 });
+    seen.observe(suite);
+  }
 
   /* menu mobile */
   var nav = document.querySelector('.nav'), menu = document.querySelector('.menu');
@@ -20,7 +91,7 @@
      - senza JavaScript i pulsanti portano direttamente alla pagina di prenotazione Beddy. */
   var bar = document.getElementById('bbar'), mbBtn = document.querySelector('.mbar .btn');
   if (bar) {
-    var failTimer = setTimeout(function () { bar.classList.add('failed'); }, 8000);
+    var failTimer = setTimeout(function () { bar.classList.add('failed'); track({ event: 'booking_engine_error', reason: 'beddy_bar_not_loaded' }); }, 8000);
     if (window.customElements) {
       customElements.whenDefined('beddy-bar').then(function () { clearTimeout(failTimer); bar.classList.remove('failed'); });
     }
@@ -34,7 +105,9 @@
     var setOpen = function (o) { bar.classList.toggle('open', o); if (mbBtn) mbBtn.setAttribute('aria-expanded', String(o)); };
     document.querySelectorAll('[data-book]').forEach(function (b) {
       b.addEventListener('click', function (e) {
-        if (bar.classList.contains('failed')) return; // segue il link alla pagina Beddy
+        var failed = bar.classList.contains('failed');
+        track({ event: 'click_booking', booking_location: b.getAttribute('data-book') || '', booking_method: failed ? 'beddy_page' : 'beddy_bar' });
+        if (failed) return; // segue il link alla pagina Beddy
         e.preventDefault();
         if (mobile.matches) { setOpen(b === mbBtn ? !bar.classList.contains('open') : true); return; }
         bar.classList.remove('flash'); void bar.offsetWidth; bar.classList.add('flash');

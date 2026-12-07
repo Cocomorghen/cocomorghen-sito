@@ -90,6 +90,46 @@ function jsonLd(t, L) {
   return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 }
 
+// ---------- consenso cookie (Google Consent Mode v2) ----------
+// Prima di tutto: ogni consenso è NEGATO. Se il visitatore ha già scelto (negli ultimi 6 mesi), la scelta viene ripristinata.
+// Google Tag Manager NON viene caricato finché il visitatore non accetta almeno una categoria (lo fa site.js).
+const CONSENT_DAYS = 182;
+function consentHead() {
+  return `<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+gtag('set','ads_data_redaction',true);
+(function(){try{var c=JSON.parse(localStorage.getItem('cm_consent')||'null');
+if(c&&c.v===1&&Date.now()-c.t<${CONSENT_DAYS}*864e5){window.cmConsent=c;
+gtag('consent','update',{analytics_storage:c.a?'granted':'denied',ad_storage:c.m?'granted':'denied',ad_user_data:c.m?'granted':'denied',ad_personalization:c.m?'granted':'denied'});}}catch(e){}})();
+</script>`;
+}
+
+function consentBanner(t) {
+  const c = t.consent;
+  const policy = site.cookie_url ? ` <a href="${esc(site.cookie_url)}">${esc(c.policy)}</a>` : '';
+  const row = (id, title, text, fixed) => `<div class="cc-row"><div><b>${esc(title)}</b><p>${esc(text)}</p></div>${fixed
+    ? `<span class="cc-always">${esc(c.always)}</span>`
+    : `<label class="cc-switch"><input type="checkbox" data-cc="${id}"><span aria-hidden="true"></span><span class="cc-sr">${esc(title)}</span></label>`}</div>`;
+  return `<div class="cc" id="cc" role="dialog" aria-modal="false" aria-labelledby="cc-title" hidden>
+  <button class="cc-x" type="button" data-cc-act="reject" aria-label="${esc(c.close)}">${icon('chiudi')}</button>
+  <h2 id="cc-title">${esc(c.title)}</h2>
+  <p>${esc(c.text)}${policy}</p>
+  <p class="cc-note">${esc(c.beddy)}</p>
+  <div class="cc-prefs" hidden>
+    ${row('n', c.necessary, c.necessary_text, true)}
+    ${row('a', c.analytics, c.analytics_text)}
+    ${row('m', c.marketing, c.marketing_text)}
+  </div>
+  <div class="cc-btns">
+    <button class="btn" type="button" data-cc-act="accept">${esc(c.accept)}</button>
+    <button class="btn" type="button" data-cc-act="reject">${esc(c.reject)}</button>
+    <button class="btn ghost" type="button" data-cc-act="customize">${esc(c.customize)}</button>
+    <button class="btn ghost" type="button" data-cc-act="save" hidden>${esc(c.save)}</button>
+  </div>
+</div>`;
+}
+
 // ---------- pagina ----------
 function page(L, assets) {
   const t = read(`content/${L}.json`);
@@ -113,7 +153,7 @@ function page(L, assets) {
     .map(([k, url]) => url ? `<a href="${esc(url)}">${esc(legal[k])}</a>` : '').join('');
 
   return `<!doctype html>
-<html lang="${L}">
+<html lang="${L}"${site.gtm_id ? ` data-gtm="${esc(site.gtm_id)}"` : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -131,9 +171,9 @@ ${hreflang}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F5F4F0">
 <link rel="icon" href="/logo/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+${consentHead()}
+<link rel="preload" as="font" type="font/woff2" href="/fonts/josefin-sans-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css?v=${assets.css}">
 <link rel="preload" as="image" href="${esc(photos.hero.src)}">
 ${jsonLd(t, L)}
@@ -152,7 +192,7 @@ ${sprite}
       <li><a href="#eventi">${esc(t.nav.events)}</a></li>
     </ul>
     <nav class="lang" aria-label="${esc(u.lang_label)}">${langNav}</nav>
-    <a class="btn" href="${esc(site.beddy_page)}" data-book>${esc(u.book)}</a>
+    <a class="btn" href="${esc(site.beddy_page)}" data-book="header">${esc(u.book)}</a>
     <button class="menu" type="button" aria-label="${esc(u.menu_open)}" aria-controls="navlinks" aria-expanded="false">${icon('menu')}</button>
   </div>
 </header>
@@ -242,7 +282,7 @@ ${sprite}
 <section id="prenota" class="blue final">
   <div class="wrap">
     <div><div class="eyebrow" style="color:var(--lavagna)">${esc(t.book.eyebrow)}</div><h2>${esc(t.book.title)}</h2></div>
-    <div class="cta"><p>${inline(t.book.text)}</p><a class="btn" href="${esc(site.beddy_page)}" data-book>${esc(t.book.button)}</a></div>
+    <div class="cta"><p>${inline(t.book.text)}</p><a class="btn" href="${esc(site.beddy_page)}" data-book="final">${esc(t.book.button)}</a></div>
   </div>
 </section>
 </main>
@@ -253,23 +293,23 @@ ${sprite}
       <img src="/logo/cocomorghen-orizzontale-negativo.svg" alt="${esc(site.name)}" width="213" height="56" loading="lazy">
       <p style="margin-top:18px">${esc(site.street)}<br>${esc(t.footer.city_line)}</p>
       <p id="contatti" class="contacts">
-        <a href="mailto:${esc(site.email)}">${icon('email')}${esc(site.email)}</a>
-        <a href="tel:${esc(site.phone_link)}">${icon('telefono')}${esc(site.phone)}</a>
-        <a href="${esc(site.whatsapp_link)}" ${ext}>${icon('messaggio')}WhatsApp ${esc(site.phone)}</a>
+        <a href="mailto:${esc(site.email)}" data-contact="email" data-loc="footer">${icon('email')}${esc(site.email)}</a>
+        <a href="tel:${esc(site.phone_link)}" data-contact="phone" data-loc="footer">${icon('telefono')}${esc(site.phone)}</a>
+        <a href="${esc(site.whatsapp_link)}" ${ext} data-contact="whatsapp" data-loc="footer">${icon('messaggio')}WhatsApp ${esc(site.phone)}</a>
       </p>
     </div>
     <div><h3>${esc(t.footer.quick_title)}</h3><ul><li><a href="#suite">${esc(q.suite)}</a></li><li><a href="#galleria">${esc(q.gallery)}</a></li><li><a href="#arrivare">${esc(q.location)}</a></li><li><a href="#quartiere">${esc(q.area)}</a></li><li><a href="#eventi">${esc(q.events)}</a></li></ul></div>
-    <div><h3>${esc(t.footer.guests_title)}</h3><ul><li><a href="${esc(site.beddy_page)}" data-book>${esc(guests.book)}</a></li><li><a href="${esc(t.events.guide_url)}" ${ext}>${esc(guests.assistant)}</a></li><li><a href="${esc(t.events.guide_url)}" ${ext}>${esc(guests.guide)}</a></li><li><a href="#contatti">${esc(guests.contacts)}</a></li></ul></div>
+    <div><h3>${esc(t.footer.guests_title)}</h3><ul><li><a href="${esc(site.beddy_page)}" data-book="footer">${esc(guests.book)}</a></li><li><a href="${esc(t.events.guide_url)}" ${ext}>${esc(guests.assistant)}</a></li><li><a href="${esc(t.events.guide_url)}" ${ext}>${esc(guests.guide)}</a></li><li><a href="#contatti">${esc(guests.contacts)}</a></li></ul></div>
     <div><h3>${esc(t.footer.follow_title)}</h3><ul><li><a href="${esc(site.instagram)}" ${ext}>Instagram</a></li></ul>
       <h3 style="margin-top:28px">${esc(t.footer.group_title)}</h3><ul><li>CocoSea <span class="soon">· ${esc(t.footer.soon)}</span></li><li><a href="${esc(site.cocotrullo)}" ${ext}>Cocotrullo</a></li></ul></div>
-    <div class="legal"><span>© ${new Date().getFullYear()} ${esc(site.name)} · By ${esc(site.company)}</span>${legalLinks}<span>CIN ${esc(site.cin)}</span><span>${esc(site.credits)}</span></div>
+    <div class="legal"><span>© ${new Date().getFullYear()} ${esc(site.name)} · By ${esc(site.company)}</span>${legalLinks}<button class="cc-open" type="button">${esc(legal.prefs)}</button><span>CIN ${esc(site.cin)}</span><span>${esc(site.credits)}</span></div>
   </div>
 </footer>
 
 <nav class="mbar" aria-label="${esc(u.mbar_label)}">
   <div class="p">${esc(u.mbar_line1)}<b>${esc(u.mbar_line2)}</b></div>
-  <a class="wa" href="${esc(site.whatsapp_link)}" ${ext} aria-label="${esc(u.wa_label)}">${icon('messaggio')}</a>
-  <a class="btn" href="${esc(site.beddy_page)}" data-book aria-controls="bbar" aria-expanded="false">${esc(u.book)}</a>
+  <a class="wa" href="${esc(site.whatsapp_link)}" ${ext} data-contact="whatsapp" data-loc="mobile_bar" aria-label="${esc(u.wa_label)}">${icon('messaggio')}</a>
+  <a class="btn" href="${esc(site.beddy_page)}" data-book="mobile_bar" aria-controls="bbar" aria-expanded="false">${esc(u.book)}</a>
 </nav>
 
 <div class="bbar" id="bbar" role="region" aria-label="${esc(u.bbar_label)}">
@@ -278,6 +318,7 @@ ${sprite}
     <div class="bbar-fallback"><a class="btn" href="${esc(site.beddy_page)}" ${ext}>${esc(t.book.button)}</a></div>
   </div>
 </div>
+${consentBanner(t)}
 <script charset="UTF-8" defer src="https://cdn.beddy.io/bol-v2/prod/beddy-bar-web-component.js"></script>
 <script defer src="/site.js?v=${assets.js}"></script>
 </body>
@@ -288,12 +329,13 @@ ${sprite}
 // ---------- build ----------
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
-for (const dir of ['img', 'logo', 'admin']) if (existsSync(dir)) cpSync(dir, `${OUT}/${dir}`, { recursive: true });
-cpSync('src/styles.css', `${OUT}/styles.css`);
+for (const dir of ['img', 'logo', 'admin', 'fonts']) if (existsSync(dir)) cpSync(dir, `${OUT}/${dir}`, { recursive: true });
+const css = readFileSync('src/fonts.css', 'utf8') + readFileSync('src/styles.css', 'utf8');
+writeFileSync(`${OUT}/styles.css`, css);
 cpSync('src/site.js', `${OUT}/site.js`);
 cpSync('content/events.json', `${OUT}/events.json`);
 cpSync('robots.txt', `${OUT}/robots.txt`);
-const assets = { css: hash('src/styles.css'), js: hash('src/site.js') };
+const assets = { css: createHash('sha1').update(css).digest('hex').slice(0, 8), js: hash('src/site.js') };
 
 for (const L of LANGS) {
   const dir = L === 'it' ? OUT : `${OUT}/${L}`;

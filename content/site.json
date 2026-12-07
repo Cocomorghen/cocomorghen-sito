@@ -23,5 +23,6 @@
   "checkout": "11:00",
   "privacy_url": "",
   "cookie_url": "",
-  "terms_url": ""
+  "terms_url": "",
+  "gtm_id": "GTM-PCBJSMDL"
 }
