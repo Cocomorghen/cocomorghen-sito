@@ -35,13 +35,13 @@ For security reasons, the server hosting the website logs technical data such as
 - **Legal basis** | Legitimate interest in the security and operation of the website (Art. 6(1)(f) GDPR)
 
 ### Statistics and marketing
-Only if you consent through the cookie banner do we use Google Analytics (via Google Tag Manager) for aggregated visit statistics. We do not currently use any marketing tools: if we introduce them, they will only work with your consent. You can change your choice at any time from “Cookie preferences” at the bottom of every page. Details are in the [cookie policy](/en/cookie-policy/).
+Only if you consent through the cookie banner do we use Google Analytics (via Google Tag Manager) for aggregated visit statistics. Only with consent to the Marketing category do we also use Google Ads, to measure the results of our ads and show ads to people who have already visited the site. You can change your choice at any time from “Cookie preferences” at the bottom of every page. Details are in the [cookie policy](/en/cookie-policy/).
 - **Legal basis** | Consent (Art. 6(1)(a) GDPR), which you can withdraw at any time
 
 ## Who we share data with
 
 We do not sell your data. We share it only with:
-- **providers that help us deliver the service** and process data on our behalf | Beddy (Zucchetti Hospitality) for bookings and property management · Stripe for payments · Netlify for website hosting · Aruba for email · Google for statistics, only with consent
+- **providers that help us deliver the service** and process data on our behalf | Beddy (Zucchetti Hospitality) for bookings and property management · Stripe for payments · Netlify for website hosting · Aruba for email · Google for statistics and advertising (Google Analytics, Google Ads), only with consent
 - **authorities** | where required by law (public security, City of Naples, tax authorities)
 - **booking platforms** | only if you booked through them
 

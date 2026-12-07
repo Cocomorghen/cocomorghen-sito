@@ -33,7 +33,11 @@ Provider: Google Ireland Ltd. Privacy policy: [policies.google.com/privacy](http
 
 ## Marketing cookies (only with consent)
 
-We do not currently use marketing cookies. If in future we measure advertising campaigns (for example Google Ads or Meta), these tools will only work if you have consented to this category, and we will update this page.
+We use **Google Ads** to measure the results of our ads (for example whether a visit from an ad turns into a booking) and, through Google Analytics linked to Google Ads, to show ads to people who have already visited the site. These tools work **only if you have consented** to the Marketing category; without consent Google only receives anonymous signals, without cookies (Consent Mode).
+- **_gcl_au** (Google) · cookie · 3 months | Links a visit to an ad click
+- **_gcl_aw** (Google) · cookie · 3 months | Stores the ad click identifier
+
+Provider: Google Ireland Ltd. You can also manage personalised advertising at [adssettings.google.com](https://adssettings.google.com). If we use other tools in future (for example Meta) we will update this page.
 
 ## The Beddy booking window
 

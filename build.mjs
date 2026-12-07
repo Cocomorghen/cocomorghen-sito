@@ -129,6 +129,9 @@ function jsonLd(t, L) {
     checkinTime: site.checkin,
     checkoutTime: site.checkout,
     petsAllowed: false,
+    smokingAllowed: false,
+    numberOfRooms: 1,
+    amenityFeature: ((t.suite && t.suite.amenities) || []).filter((x) => !x.no).map((x) => ({ '@type': 'LocationFeatureSpecification', name: x.text, value: true })),
     sameAs: [site.instagram].filter(Boolean),
   };
   return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;

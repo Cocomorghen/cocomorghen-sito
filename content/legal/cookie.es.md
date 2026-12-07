@@ -33,7 +33,11 @@ Proveedor: Google Ireland Ltd. Política de privacidad: [policies.google.com/pri
 
 ## Cookies de marketing (solo con consentimiento)
 
-Hoy no usamos cookies de marketing. Si en el futuro medimos campañas publicitarias (por ejemplo Google Ads o Meta), estas herramientas funcionarán solo si has dado tu consentimiento a esta categoría y actualizaremos esta página.
+Usamos **Google Ads** para medir los resultados de nuestros anuncios (por ejemplo, si una visita que llega desde un anuncio se convierte en reserva) y, mediante Google Analytics vinculado a Google Ads, para mostrar anuncios a quien ya ha visitado la web. Estas herramientas funcionan **solo si has dado tu consentimiento** a la categoría Marketing; sin consentimiento Google recibe solo señales anónimas, sin cookies (Consent Mode).
+- **_gcl_au** (Google) · cookie · 3 meses | Relaciona una visita con el clic en un anuncio
+- **_gcl_aw** (Google) · cookie · 3 meses | Guarda el identificador del clic en el anuncio
+
+Proveedor: Google Ireland Ltd. También puedes gestionar la publicidad personalizada en [adssettings.google.com](https://adssettings.google.com). Si en el futuro usamos otras herramientas (por ejemplo Meta) actualizaremos esta página.
 
 ## La ventana de reserva de Beddy
 
