@@ -70,7 +70,7 @@
   if (suite && window.IntersectionObserver) {
     var seen = new IntersectionObserver(function (en) {
       if (en.some(function (x) { return x.isIntersecting; })) { track({ event: 'view_accommodation' }); seen.disconnect(); }
-    }, { threshold: 0.3 });
+    }, { rootMargin: '0px 0px -40% 0px' }); // la sezione è più alta dello schermo: scatta quando il suo inizio supera il 60% dell'altezza
     seen.observe(suite);
   }
 
