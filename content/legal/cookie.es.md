@@ -37,7 +37,11 @@ Usamos **Google Ads** para medir los resultados de nuestros anuncios (por ejempl
 - **_gcl_au** (Google) · cookie · 3 meses | Relaciona una visita con el clic en un anuncio
 - **_gcl_aw** (Google) · cookie · 3 meses | Guarda el identificador del clic en el anuncio
 
-Proveedor: Google Ireland Ltd. También puedes gestionar la publicidad personalizada en [adssettings.google.com](https://adssettings.google.com). Si en el futuro usamos otras herramientas (por ejemplo Meta) actualizaremos esta página.
+Proveedor: Google Ireland Ltd. También puedes gestionar la publicidad personalizada en [adssettings.google.com](https://adssettings.google.com). También usamos el **píxel de Meta** (Facebook e Instagram), siempre y solo con el consentimiento a la categoría Marketing, para medir los resultados de los anuncios en Facebook e Instagram y mostrarlos a quien ya ha visitado la web.
+- **_fbp** (Meta) · cookie · 3 meses | Reconoce el navegador para medir los anuncios
+- **_fbc** (Meta) · cookie · 3 meses | Guarda el clic en un anuncio de Facebook o Instagram
+
+Proveedor: Meta Platforms Ireland Ltd. Política: [facebook.com/privacy/policy](https://www.facebook.com/privacy/policy)
 
 ## La ventana de reserva de Beddy
 

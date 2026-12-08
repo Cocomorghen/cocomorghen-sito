@@ -37,7 +37,11 @@ We use **Google Ads** to measure the results of our ads (for example whether a v
 - **_gcl_au** (Google) · cookie · 3 months | Links a visit to an ad click
 - **_gcl_aw** (Google) · cookie · 3 months | Stores the ad click identifier
 
-Provider: Google Ireland Ltd. You can also manage personalised advertising at [adssettings.google.com](https://adssettings.google.com). If we use other tools in future (for example Meta) we will update this page.
+Provider: Google Ireland Ltd. You can also manage personalised advertising at [adssettings.google.com](https://adssettings.google.com). We also use the **Meta pixel** (Facebook and Instagram), always and only with consent to the Marketing category, to measure the results of ads on Facebook and Instagram and show them to people who have already visited the site.
+- **_fbp** (Meta) · cookie · 3 months | Recognises the browser to measure ads
+- **_fbc** (Meta) · cookie · 3 months | Stores the click on a Facebook or Instagram ad
+
+Provider: Meta Platforms Ireland Ltd. Policy: [facebook.com/privacy/policy](https://www.facebook.com/privacy/policy)
 
 ## The Beddy booking window
 

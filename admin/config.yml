@@ -397,6 +397,7 @@ collections:
         label: Contatti e dati legali
         file: content/site.json
         fields:
+          - {name: facebook_domain_verification, label: "Codice verifica dominio Meta (non modificare)", widget: string, required: false}
           - {name: name, label: "Nome della struttura", widget: string}
           - {name: street, label: Indirizzo, widget: string}
           - {name: postcode, label: CAP, widget: string}

@@ -35,13 +35,13 @@ Por motivos de seguridad, el servidor que aloja la web registra datos técnicos 
 - **Base jurídica** | Interés legítimo en la seguridad y el funcionamiento de la web (art. 6.1.f RGPD)
 
 ### Estadísticas y marketing
-Solo si nos das tu consentimiento en el banner de cookies usamos Google Analytics (mediante Google Tag Manager) para estadísticas de visitas de forma agregada. Solo con el consentimiento a la categoría Marketing usamos también Google Ads, para medir los resultados de nuestros anuncios y mostrar anuncios a quien ya ha visitado la web. Puedes cambiar tu elección cuando quieras desde «Preferencias de cookies», al final de cada página. Los detalles están en la [política de cookies](/es/politica-de-cookies/).
+Solo si nos das tu consentimiento en el banner de cookies usamos Google Analytics (mediante Google Tag Manager) para estadísticas de visitas de forma agregada. Solo con el consentimiento a la categoría Marketing usamos también Google Ads y el píxel de Meta (Facebook e Instagram), para medir los resultados de nuestros anuncios y mostrar anuncios a quien ya ha visitado la web. Puedes cambiar tu elección cuando quieras desde «Preferencias de cookies», al final de cada página. Los detalles están en la [política de cookies](/es/politica-de-cookies/).
 - **Base jurídica** | Consentimiento (art. 6.1.a RGPD), que puedes retirar en cualquier momento
 
 ## A quién comunicamos los datos
 
 No vendemos tus datos. Solo los comunicamos:
-- **a los proveedores que nos ayudan a prestar el servicio** y los tratan por cuenta nuestra | Beddy (Zucchetti Hospitality) para reservas y gestión · Stripe para los pagos · Netlify para el alojamiento de la web · Aruba para el correo electrónico · Google para las estadísticas y la publicidad (Google Analytics, Google Ads), solo con consentimiento
+- **a los proveedores que nos ayudan a prestar el servicio** y los tratan por cuenta nuestra | Beddy (Zucchetti Hospitality) para reservas y gestión · Stripe para los pagos · Netlify para el alojamiento de la web · Aruba para el correo electrónico · Google para las estadísticas y la publicidad (Google Analytics, Google Ads) y Meta Platforms Ireland para la publicidad en Facebook e Instagram, solo con consentimiento
 - **a las autoridades** | cuando lo exige la ley (seguridad pública, Ayuntamiento de Nápoles, administración tributaria)
 - **a los portales de reservas** | solo si has reservado a través de ellos
 
@@ -49,7 +49,7 @@ Si nos contactas por WhatsApp, el servicio lo presta WhatsApp Ireland Ltd. (grup
 
 ## Transferencias fuera de la Unión Europea
 
-Algunos proveedores (por ejemplo Netlify, Google y Stripe) pueden tratar datos en Estados Unidos. En estos casos la transferencia se basa en el Marco de Privacidad de Datos UE-EE. UU. o en las cláusulas contractuales tipo aprobadas por la Comisión Europea.
+Algunos proveedores (por ejemplo Netlify, Google, Meta y Stripe) pueden tratar datos en Estados Unidos. En estos casos la transferencia se basa en el Marco de Privacidad de Datos UE-EE. UU. o en las cláusulas contractuales tipo aprobadas por la Comisión Europea.
 
 ## Cuánto tiempo conservamos los datos
 

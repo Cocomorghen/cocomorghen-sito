@@ -318,6 +318,7 @@ function page(L, assets, key = 'home') {
 <title>${esc(metaTitle)}</title>
 <meta name="description" content="${esc(metaDesc)}">
 <link rel="canonical" href="${site.base_url}${here}">
+${site.facebook_domain_verification ? `<meta name="facebook-domain-verification" content="${esc(site.facebook_domain_verification)}">` : ''}
 ${hreflang}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(site.name)}">

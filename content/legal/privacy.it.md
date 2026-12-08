@@ -35,13 +35,13 @@ Il server che ospita il sito registra per motivi di sicurezza dati tecnici come 
 - **Base giuridica** | Legittimo interesse alla sicurezza e al funzionamento del sito (art. 6.1.f GDPR)
 
 ### Statistiche e marketing
-Solo se ci dai il consenso dal banner dei cookie, usiamo Google Analytics (tramite Google Tag Manager) per statistiche di visita in forma aggregata. Solo con il consenso alla categoria Marketing usiamo anche Google Ads, per misurare i risultati dei nostri annunci e mostrare annunci a chi ha già visitato il sito. Puoi cambiare scelta quando vuoi da «Preferenze cookie» in fondo a ogni pagina. I dettagli sono nella [cookie policy](/cookie-policy/).
+Solo se ci dai il consenso dal banner dei cookie, usiamo Google Analytics (tramite Google Tag Manager) per statistiche di visita in forma aggregata. Solo con il consenso alla categoria Marketing usiamo anche Google Ads e il pixel di Meta (Facebook e Instagram), per misurare i risultati dei nostri annunci e mostrare annunci a chi ha già visitato il sito. Puoi cambiare scelta quando vuoi da «Preferenze cookie» in fondo a ogni pagina. I dettagli sono nella [cookie policy](/cookie-policy/).
 - **Base giuridica** | Consenso (art. 6.1.a GDPR), revocabile in qualsiasi momento
 
 ## A chi comunichiamo i dati
 
 Non vendiamo i tuoi dati. Li comunichiamo solo:
-- **ai fornitori che ci aiutano a erogare il servizio** e che li trattano per nostro conto | Beddy (Zucchetti Hospitality) per prenotazioni e gestionale · Stripe per i pagamenti · Netlify per l'hosting del sito · Aruba per la posta elettronica · Google per le statistiche e la pubblicità (Google Analytics, Google Ads), solo con consenso
+- **ai fornitori che ci aiutano a erogare il servizio** e che li trattano per nostro conto | Beddy (Zucchetti Hospitality) per prenotazioni e gestionale · Stripe per i pagamenti · Netlify per l'hosting del sito · Aruba per la posta elettronica · Google per le statistiche e la pubblicità (Google Analytics, Google Ads) e Meta Platforms Ireland per la pubblicità su Facebook e Instagram, solo con consenso
 - **alle autorità** | quando lo impone la legge (pubblica sicurezza, Comune di Napoli, amministrazione finanziaria)
 - **ai portali di prenotazione** | solo se hai prenotato tramite loro
 
@@ -49,7 +49,7 @@ Se ci contatti su WhatsApp, il servizio è fornito da WhatsApp Ireland Ltd. (gru
 
 ## Trasferimenti fuori dall'Unione europea
 
-Alcuni fornitori (ad esempio Netlify, Google e Stripe) possono trattare dati negli Stati Uniti. In questi casi il trasferimento avviene sulla base del Data Privacy Framework UE-USA o delle clausole contrattuali standard approvate dalla Commissione europea.
+Alcuni fornitori (ad esempio Netlify, Google, Meta e Stripe) possono trattare dati negli Stati Uniti. In questi casi il trasferimento avviene sulla base del Data Privacy Framework UE-USA o delle clausole contrattuali standard approvate dalla Commissione europea.
 
 ## Per quanto tempo conserviamo i dati
 
