@@ -80,7 +80,12 @@ function readMd(file) {
 const icon = (id, extra = '') => `<svg class="i"${extra} aria-hidden="true"><use href="#i-${esc(id)}"/></svg>`;
 const ext = 'target="_blank" rel="noopener"';
 const alt = (p, L) => p[`alt_${L}`] || p.alt_it || '';
-const img = (p, L, attrs = '') => `<img src="${esc(p.src)}" alt="${esc(alt(p, L))}" width="1152" height="768"${attrs}>`;
+// versione piccola (640 px) in img/s/: il browser la usa dove la foto è mostrata piccola (galleria, striscia, camere)
+const small = (src) => { const m = /^\/img\/([^/]+)$/.exec(src || ''); return m && existsSync(`img/s/${m[1]}`) ? `/img/s/${m[1]}` : ''; };
+const srcset = (src, sizes) => { const s = small(src); return s ? ` srcset="${esc(s)} 640w, ${esc(src)} 1152w" sizes="${sizes}"` : ''; };
+// immagine vuota (1 px, nessun download): le foto dello slideshow su desktop non servono, si vedono solo su mobile
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const img = (p, L, attrs = '', sizes = '') => `<img src="${esc(p.src)}"${sizes ? srcset(p.src, sizes) : ''} alt="${esc(alt(p, L))}" width="1152" height="768"${attrs}>`;
 const hash = (f) => createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8);
 
 // ---------- icone (stesso set della bozza approvata) ----------
@@ -181,8 +186,10 @@ function consentBanner(t, L) {
 function homeMain(t, L, u) {
   const slider = photos.slider || [];
   const half = Math.ceil(slider.length / 2);
+  // su mobile la foto principale diventa uno slideshow da scorrere col dito: foto principale + foto della striscia
+  const slides = slider.filter((ph) => ph.src !== photos.hero.src);
   const row = (items) => {
-    const figs = (hidden) => items.map((ph) => `<figure${hidden ? ' aria-hidden="true"' : ''}><img src="${esc(ph.src)}" alt="${hidden ? '' : esc(alt(ph, L))}" width="300" height="200" loading="lazy"></figure>`).join('');
+    const figs = (hidden) => items.map((ph) => `<figure${hidden ? ' aria-hidden="true"' : ''}><img src="${esc(small(ph.src) || ph.src)}" alt="${hidden ? '' : esc(alt(ph, L))}" width="300" height="200" loading="lazy"></figure>`).join('');
     return figs(false) + figs(true);
   };
   return `<main id="top">
@@ -190,7 +197,7 @@ function homeMain(t, L, u) {
   <div class="wrap">
     <div class="hero-visual">
       <div class="coco"><img src="/logo/hero-coco-lavagna.svg" alt="" width="417" height="112"></div>
-      <div class="photo">${img(photos.hero, L, ' fetchpriority="high"')}</div>
+      <div class="photo hero-photo"><div class="hero-slides" role="region" aria-roledescription="carousel" aria-label="${esc(u.slider_label)}" tabindex="0">${img(photos.hero, L, ' fetchpriority="high"')}${slides.map((ph) => `<picture><source media="(min-width:721px)" srcset="${BLANK}">${img(ph, L, ' loading="lazy"', '100vw')}</picture>`).join('')}</div><span class="hs-count" aria-hidden="true">1 / ${slides.length + 1}</span></div>
       <div class="morghen"><img src="/logo/hero-morghen-lavagna.svg" alt="" width="706" height="112"></div>
     </div>
     <div class="hero-copy">
@@ -208,7 +215,7 @@ function homeMain(t, L, u) {
   <div class="wrap">
     <div class="sec-head"><div><div class="eyebrow">${esc(t.suite.eyebrow)}</div><h2>${esc(t.suite.title)}</h2></div><p class="answer">${inline(t.suite.answer)}</p></div>
     <div class="specs">${t.suite.specs.map((s) => `<div><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('')}</div>
-    <div class="rooms">${(photos.rooms || []).map((r) => `<figure><div class="photo">${img(r, L, ' loading="lazy"')}</div><figcaption>${esc(r[`title_${L}`])}<span>${esc(r[`text_${L}`])}</span></figcaption></figure>`).join('')}</div>
+    <div class="rooms">${(photos.rooms || []).map((r) => `<figure><div class="photo">${img(r, L, ' loading="lazy"', '(max-width:720px) 100vw, 50vw')}</div><figcaption>${esc(r[`title_${L}`])}<span>${esc(r[`text_${L}`])}</span></figcaption></figure>`).join('')}</div>
     <div class="amen">
       <div><h3>${esc(t.suite.amen_title)}</h3><p class="muted">${inline(t.suite.amen_text)}</p></div>
       <ul>${t.suite.amenities.map((a) => `<li${a.no ? ' class="no"' : ''}>${icon(a.icon)}${esc(a.text)}</li>`).join('')}</ul>
@@ -249,7 +256,7 @@ function homeMain(t, L, u) {
 <section id="galleria" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head"><div><div class="eyebrow">${esc(t.gallery.eyebrow)}</div><h2>${esc(t.gallery.title)}</h2></div></div>
-    <div class="gallery">${(photos.gallery || []).map((g, i) => `<figure${i === 0 ? ' class="g1"' : ''}><button type="button" data-i="${i}">${img(g, L, ' loading="lazy"')}</button></figure>`).join('')}</div>
+    <div class="gallery">${(photos.gallery || []).map((g, i) => `<figure${i === 0 ? ' class="g1"' : ''}><button type="button" data-i="${i}">${img(g, L, ' loading="lazy"', i === 0 ? '(max-width:720px) 100vw, 66vw' : '(max-width:720px) 50vw, 33vw')}</button></figure>`).join('')}</div>
   </div>
   <dialog class="lightbox" id="lightbox" aria-label="${esc(u.lightbox_label)}">
     <img alt="">
@@ -334,7 +341,7 @@ ${consentHead()}
 <link rel="preload" as="font" type="font/woff2" href="/fonts/josefin-sans-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css?v=${assets.css}">
-${home ? `<link rel="preload" as="image" href="${esc(photos.hero.src)}">\n${jsonLd(t, L)}` : ''}
+${home ? `<link rel="preload" as="image" href="${esc(photos.hero.src)}" fetchpriority="high">\n${jsonLd(t, L)}` : ''}
 </head>
 <body>
 ${sprite}
@@ -382,7 +389,7 @@ ${home ? homeMain(t, L, u) : legalMain(doc, L, p)}
   <a class="btn" href="${esc(site.beddy_page)}" data-book="mobile_bar" aria-controls="bbar" aria-expanded="false">${esc(u.book)}</a>
 </nav>
 
-<div class="bbar" id="bbar" role="region" aria-label="${esc(u.bbar_label)}">
+<div class="bbar init" id="bbar" role="region" aria-label="${esc(u.bbar_label)}">
   <div class="bbar-in">
     <beddy-bar lang="${L}" widgetcode="${esc(site.beddy_widget)}"></beddy-bar>
     <div class="bbar-fallback"><a class="btn" href="${esc(site.beddy_page)}" ${ext}>${esc(t.book.button)}</a></div>
