@@ -61,7 +61,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hs-row figure{margin:0;flex:none;width:clamp(96px,9vw,132px);aspect-ratio:3/2;overflow:hidden;background:var(--pietra)}
 .hs-row img{width:100%;height:100%;object-fit:cover}
 @keyframes hs{to{transform:translateX(calc(-50% - 4px))}}
-@media (max-width:720px){.hero-slider{margin-top:18px}.hs-row figure{width:96px}}
+/* slideshow della foto principale: su desktop si vede solo la prima foto, su mobile si scorre col dito */
+.hero-photo{position:relative}
+.hero-slides{width:100%;height:100%}
+.hero-slides picture,.hs-count{display:none}
+@media (max-width:720px){
+  .hero-slider{display:none} /* su mobile niente striscia piccola: le foto sono nello slideshow */
+  .hero-visual .hero-photo{margin-inline:calc(-1 * max(20px, env(safe-area-inset-left, 0px)));width:auto;aspect-ratio:4/3}
+  .hero-slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+  .hero-slides::-webkit-scrollbar{display:none}
+  .hero-slides>img,.hero-slides picture{display:block;flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
+  .hero-slides picture img{width:100%;height:100%;object-fit:cover}
+  .hs-count{display:block;position:absolute;right:12px;bottom:12px;font-size:12px;letter-spacing:.06em;color:#fff;background:rgba(30,30,32,.72);padding:4px 10px;border-radius:20px;pointer-events:none}
+}
 
 /* sezioni */
 section{padding-block:clamp(64px,8vw,104px)}
@@ -176,8 +188,9 @@ footer a:hover{text-decoration:underline}
 /* barra di prenotazione fissa in basso, segue lo scroll: dentro c'è la mascherina ufficiale Beddy */
 .bbar{position:fixed;left:0;right:0;bottom:0;z-index:65;background:rgba(245,244,240,.97);backdrop-filter:blur(10px);border-top:1px solid rgba(30,30,32,.12);box-shadow:0 -14px 30px -24px rgba(0,0,0,.5);transition:box-shadow .3s}
 .bbar.flash{box-shadow:0 -6px 0 0 var(--bordeaux),0 -14px 30px -24px rgba(0,0,0,.5)}
-.bbar-in{max-width:var(--max);margin:0 auto;padding:12px max(20px, env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px));min-height:72px}
+.bbar-in{max-width:var(--max);margin:0 auto;padding:12px max(20px, env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px));min-height:134px} /* altezza finale della barra Beddy: evita lo "scatto" quando si carica */
 .bbar beddy-bar{display:block;width:100%}
+@media (min-width:721px){.bbar.init .bbar-in{height:134px;overflow:hidden}} /* mentre Beddy si carica disegna per un attimo una barra altissima: la teniamo ferma */
 .bbar-fallback{display:none;text-align:center}
 .bbar.failed .bbar-fallback{display:block}
 .bbar.failed beddy-bar{display:none}

@@ -91,9 +91,25 @@
      - senza JavaScript i pulsanti portano direttamente alla pagina di prenotazione Beddy. */
   var bar = document.getElementById('bbar'), mbBtn = document.querySelector('.mbar .btn');
   if (bar) {
-    var failTimer = setTimeout(function () { bar.classList.add('failed'); track({ event: 'booking_engine_error', reason: 'beddy_bar_not_loaded' }); }, 8000);
+    // ritocchi di accessibilità alla barra Beddy (vive in uno shadow DOM, il nostro CSS non ci arriva):
+    // etichette grigie più scure (contrasto AA) e un nome per il pulsante "cerca", che è solo un'icona
+    var fixBeddy = function (tries) {
+      var root = bar.querySelector('beddy-bar'); root = root && root.shadowRoot;
+      var b = root && root.querySelector('.by-beddy-bar-ui__search-button');
+      if (!b) { if ((tries || 0) < 20) setTimeout(function () { fixBeddy((tries || 0) + 1); }, 300); return; }
+      if (!root.querySelector('style[data-coco]')) {
+        var st = document.createElement('style'); st.setAttribute('data-coco', '');
+        st.textContent = '.by-beddy-bar-date-pickers__label,.by-nights-counter__text-label,.by-guests-input__label,.by-coupon__text-label{color:#5c5c5c!important}';
+        root.appendChild(st);
+      }
+      if (!b.getAttribute('aria-label') && !b.textContent.trim()) {
+        var l = (document.documentElement.lang || 'it').slice(0, 2);
+        b.setAttribute('aria-label', { en: 'Check availability', es: 'Ver disponibilidad' }[l] || 'Verifica disponibilità');
+      }
+    };
+    var failTimer = setTimeout(function () { bar.classList.remove('init'); bar.classList.add('failed'); track({ event: 'booking_engine_error', reason: 'beddy_bar_not_loaded' }); }, 8000);
     if (window.customElements) {
-      customElements.whenDefined('beddy-bar').then(function () { clearTimeout(failTimer); bar.classList.remove('failed'); });
+      customElements.whenDefined('beddy-bar').then(function () { clearTimeout(failTimer); bar.classList.remove('failed'); setTimeout(function () { bar.classList.remove('init'); }, 1500); fixBeddy(); });
     }
     // su desktop la barra è sempre visibile: lo spazio in fondo alla pagina segue la sua altezza reale
     if (window.ResizeObserver) {
@@ -131,6 +147,25 @@
     });
   }
 
+  /* slideshow della foto principale (solo mobile): contatore "1 / 13" e avanzamento automatico lento,
+     che si ferma per sempre appena il visitatore tocca le foto; niente movimento se il telefono chiede "riduci movimento" */
+  var hs = document.querySelector('.hero-slides'), hsCount = document.querySelector('.hs-count');
+  if (hs && hsCount) {
+    var hsN = hs.querySelectorAll('img').length, hsCur = 0, hsStop = false, hsVisible = true;
+    var hsIdx = function () { return Math.round(hs.scrollLeft / (hs.clientWidth || 1)); };
+    hs.addEventListener('scroll', function () {
+      var i = hsIdx(); if (i !== hsCur) { hsCur = i; hsCount.textContent = (i + 1) + ' / ' + hsN; }
+    }, { passive: true });
+    ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(function (ev) { hs.addEventListener(ev, function () { hsStop = true; }, { passive: true }); });
+    if (window.IntersectionObserver) new IntersectionObserver(function (en) { hsVisible = en[0].isIntersecting; }).observe(hs);
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setInterval(function () {
+      if (hsStop || !hsVisible || document.hidden || calm.matches || !mobile.matches) return;
+      var next = (hsIdx() + 1) % hsN;
+      hs.scrollTo({ left: next * hs.clientWidth, behavior: next === 0 ? 'auto' : 'smooth' });
+    }, 5000);
+  }
+
   /* galleria: lightbox */
   var dlg = document.getElementById('lightbox');
   if (dlg && dlg.showModal) {
@@ -138,7 +173,7 @@
     var show = function (i) {
       cur = (i + btns.length) % btns.length;
       var s = btns[cur].querySelector('img');
-      big.src = s.currentSrc || s.src; big.alt = s.alt;
+      big.src = s.getAttribute('src'); big.alt = s.alt; // sempre la foto grande, non la miniatura
       cap.textContent = s.alt + ' · ' + (cur + 1) + '/' + btns.length;
     };
     btns.forEach(function (b, i) { b.addEventListener('click', function () { show(i); dlg.showModal(); }); });
